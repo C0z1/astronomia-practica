@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprendiendo sobre Astronomía y Física</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+:root {
+  --bg:#080a0f; --text:#c8d8e8; --dim:#3a4a5a; --border:rgba(150,200,255,0.12);
+  --orbit:#7fc8f8; --pend:#a8e063; --pend-amber:#f5c842; --pend-blue:#60c0f0;
+  --st:#a060ff; --snv:#ffb060; --hubble:#60d0c0;
+  --card:rgba(10,15,22,0.92);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Crimson Pro',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:
+  radial-gradient(1px 1px at 7% 11%,rgba(255,255,255,.55) 0%,transparent 100%),
+  radial-gradient(1px 1px at 23% 37%,rgba(255,255,255,.38) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 47% 21%,rgba(255,255,255,.48) 0%,transparent 100%),
+  radial-gradient(1px 1px at 67% 57%,rgba(255,255,255,.32) 0%,transparent 100%),
+  radial-gradient(1px 1px at 82% 17%,rgba(255,255,255,.52) 0%,transparent 100%),
+  radial-gradient(1px 1px at 17% 67%,rgba(255,255,255,.37) 0%,transparent 100%),
+  radial-gradient(1px 1px at 57% 77%,rgba(255,255,255,.31) 0%,transparent 100%),
+  radial-gradient(1px 1px at 87% 42%,rgba(255,255,255,.42) 0%,transparent 100%),
+  radial-gradient(1px 1px at 37% 87%,rgba(255,255,255,.36) 0%,transparent 100%),
+  radial-gradient(1px 1px at 71% 7%,rgba(255,255,255,.51) 0%,transparent 100%),
+  radial-gradient(1px 1px at 4% 51%,rgba(255,255,255,.31) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 91% 71%,rgba(255,255,255,.42) 0%,transparent 100%),
+  radial-gradient(1px 1px at 44% 44%,rgba(200,200,255,.22) 0%,transparent 100%),
+  radial-gradient(1px 1px at 28% 58%,rgba(255,255,255,.33) 0%,transparent 100%),
+  radial-gradient(1px 1px at 61% 29%,rgba(255,255,255,.44) 0%,transparent 100%);
+  pointer-events:none;z-index:0;}
+
+/* ===== LANDING PAGE ===== */
+#landing{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;overflow-y:auto;transition:opacity .5s;}
+#landing.hidden{opacity:0;pointer-events:none;}
+.landing-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;color:var(--text);text-align:center;letter-spacing:.03em;text-shadow:0 0 60px rgba(150,200,255,.2);margin-bottom:.5rem;}
+.landing-sub{font-style:italic;font-size:1.05rem;color:var(--dim);text-align:center;margin-bottom:2.5rem;letter-spacing:.1em;}
+.chapters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:1000px;width:100%;margin-bottom:2rem;}
+.chapter-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.4rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.chapter-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;}
+.chapter-card:hover{transform:translateY(-3px);}
+.chapter-card:hover::before{opacity:1;}
+.ch-orbit{border-color:rgba(127,200,248,.25);}
+.ch-orbit::before{background:rgba(127,200,248,.04);}
+.ch-orbit:hover{border-color:var(--orbit);box-shadow:0 8px 30px rgba(127,200,248,.1);}
+.ch-pend{border-color:rgba(168,224,99,.25);}
+.ch-pend::before{background:rgba(168,224,99,.04);}
+.ch-pend:hover{border-color:var(--pend);box-shadow:0 8px 30px rgba(168,224,99,.1);}
+.ch-st{border-color:rgba(160,96,255,.25);}
+.ch-st::before{background:rgba(160,96,255,.04);}
+.ch-st:hover{border-color:var(--st);box-shadow:0 8px 30px rgba(160,96,255,.1);}
+.ch-snv{border-color:rgba(255,176,96,.25);}
+.ch-snv::before{background:rgba(255,176,96,.04);}
+.ch-snv:hover{border-color:var(--snv);box-shadow:0 8px 30px rgba(255,176,96,.1);}
+.ch-hubble{border-color:rgba(96,208,192,.25);}
+.ch-hubble::before{background:rgba(96,208,192,.04);}
+.ch-hubble:hover{border-color:var(--hubble);box-shadow:0 8px 30px rgba(96,208,192,.1);}
+.ch-num{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);margin-bottom:.5rem;}
+.ch-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;margin-bottom:.5rem;line-height:1.3;}
+.ch-orbit .ch-title{color:var(--orbit);}
+.ch-pend .ch-title{color:var(--pend);}
+.ch-st .ch-title{color:var(--st);}
+.ch-snv .ch-title{color:var(--snv);}
+.ch-hubble .ch-title{color:var(--hubble);}
+.ch-desc{font-size:.88rem;color:var(--dim);line-height:1.6;margin-bottom:.75rem;}
+.ch-learned{font-size:.78rem;font-style:italic;border-top:1px solid var(--border);padding-top:.5rem;margin-top:.5rem;line-height:1.5;}
+.ch-orbit .ch-learned{color:rgba(127,200,248,.7);}
+.ch-pend .ch-learned{color:rgba(168,224,99,.7);}
+.ch-st .ch-learned{color:rgba(160,96,255,.7);}
+.ch-snv .ch-learned{color:rgba(255,176,96,.7);}
+.ch-hubble .ch-learned{color:rgba(96,208,192,.7);}
+.ch-arrow{position:absolute;bottom:.9rem;right:1rem;font-size:1rem;opacity:.4;}
+.landing-enter{background:transparent;border:1px solid var(--border);color:var(--text);font-family:'Crimson Pro',serif;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;padding:.6rem 2rem;cursor:pointer;border-radius:2px;transition:all .2s;}
+.landing-enter:hover{background:rgba(150,200,255,.08);border-color:rgba(150,200,255,.4);}
+
+/* ===== MAIN APP ===== */
+#app{position:relative;z-index:1;min-height:100vh;}
+.site-header{text-align:center;padding:1.8rem 1rem .5rem;position:relative;z-index:1;}
+.site-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3.5vw,2.5rem);font-weight:700;color:var(--text);letter-spacing:.02em;text-shadow:0 0 60px rgba(150,200,255,.15);}
+.site-header p{font-size:.85rem;font-style:italic;color:var(--dim);letter-spacing:.12em;margin-top:.3rem;}
+.header-actions{display:flex;justify-content:center;gap:.75rem;margin-top:.9rem;}
+.hbtn{background:rgba(150,200,255,.06);border:1px solid var(--border);color:var(--dim);font-family:'Crimson Pro',serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.35rem .9rem;cursor:pointer;border-radius:2px;transition:all .2s;}
+.hbtn:hover{background:rgba(150,200,255,.12);color:var(--text);border-color:rgba(150,200,255,.3);}
+
+/* ===== TABS ===== */
+.tabs{display:flex;justify-content:center;gap:0;margin:1.2rem auto 0;max-width:860px;position:relative;z-index:1;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.tab{flex:1;padding:.6rem .5rem;background:transparent;border:none;color:var(--dim);font-family:'Crimson Pro',serif;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .22s;border-right:1px solid var(--border);}
+.tab:last-child{border-right:none;}
+.tab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:.4rem;vertical-align:middle;}
+.tab:nth-child(1) .tab-dot{background:var(--orbit);box-shadow:0 0 6px var(--orbit);}
+.tab:nth-child(2) .tab-dot{background:var(--pend);box-shadow:0 0 6px var(--pend);}
+.tab:nth-child(3) .tab-dot{background:var(--st);box-shadow:0 0 6px var(--st);}
+.tab:nth-child(4) .tab-dot{background:var(--snv);box-shadow:0 0 6px var(--snv);}
+.tab:nth-child(5) .tab-dot{background:var(--hubble);box-shadow:0 0 6px var(--hubble);}
+.tab.a-orbit{background:rgba(127,200,248,.1);color:var(--orbit);}
+.tab.a-pend{background:rgba(168,224,99,.1);color:var(--pend);}
+.tab.a-st{background:rgba(160,96,255,.1);color:var(--st);}
+.tab.a-snv{background:rgba(255,176,96,.1);color:var(--snv);}
+.tab.a-hubble{background:rgba(96,208,192,.1);color:var(--hubble);}
+
+/* ===== PANELS ===== */
+.panel{display:none;position:relative;z-index:1;}
+.panel.visible{display:block;}
+.main-grid{display:grid;grid-template-columns:1fr 330px;gap:1.4rem;max-width:1100px;margin:0 auto;padding:1.2rem 1.5rem 3rem;}
+@media(max-width:768px){.main-grid{grid-template-columns:1fr;}}
+.canvas-wrap{position:relative;border-radius:4px;aspect-ratio:1;overflow:hidden;border:1px solid var(--border);}
+canvas{width:100%;height:100%;display:block;}
+.status-strip{position:absolute;top:1rem;left:1rem;right:1rem;display:flex;justify-content:space-between;pointer-events:none;}
+.pill{font-size:.55rem;letter-spacing:.13em;text-transform:uppercase;padding:.22rem .65rem;border-radius:20px;background:rgba(8,10,15,.88);border:1px solid var(--border);font-family:'Crimson Pro',serif;}
+.controls{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center;}
+.btn{border:1px solid var(--border);font-family:'Crimson Pro',serif;font-size:.75rem;letter-spacing:.1em;padding:.36rem .8rem;cursor:pointer;text-transform:uppercase;transition:all .2s;border-radius:2px;}
+.bo{background:rgba(127,200,248,.08);color:var(--orbit);}  .bo:hover{background:rgba(127,200,248,.18);} .bo.on{background:rgba(127,200,248,.2);color:#fff;}
+.bp{background:rgba(168,224,99,.08);color:var(--pend);}    .bp:hover{background:rgba(168,224,99,.18);}  .bp.on{background:rgba(168,224,99,.2);color:#fff;}
+.bst{background:rgba(160,96,255,.08);color:var(--st);}     .bst:hover{background:rgba(160,96,255,.18);}  .bst.on{background:rgba(160,96,255,.2);color:#fff;}
+.bsn{background:rgba(255,176,96,.08);color:var(--snv);}    .bsn:hover{background:rgba(255,176,96,.18);}  .bsn.on{background:rgba(255,176,96,.2);color:#fff;}
+.bh{background:rgba(96,208,192,.08);color:var(--hubble);}  .bh:hover{background:rgba(96,208,192,.18);}  .bh.on{background:rgba(96,208,192,.2);color:#fff;}
+
+/* ===== SIDEBAR ===== */
+.sidebar{display:flex;flex-direction:column;gap:.9rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.1rem;backdrop-filter:blur(8px);}
+.card-label{font-size:.7rem;font-family:'Crimson Pro',serif;font-style:italic;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--border);padding-bottom:.42rem;margin-bottom:.75rem;}
+.slider-item{display:flex;flex-direction:column;gap:.25rem;margin-bottom:.65rem;}
+.slider-item:last-child{margin-bottom:0;}
+.slider-item label{font-size:.75rem;color:var(--text);display:flex;justify-content:space-between;}
+input[type=range]{-webkit-appearance:none;width:100%;height:2px;background:var(--border);outline:none;cursor:pointer;}
+.r-orbit::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--orbit);cursor:pointer;box-shadow:0 0 8px rgba(127,200,248,.5);}
+.r-pend::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--pend);cursor:pointer;box-shadow:0 0 8px rgba(168,224,99,.5);}
+.r-st::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--st);cursor:pointer;box-shadow:0 0 8px rgba(160,96,255,.5);}
+.r-snv::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--snv);cursor:pointer;box-shadow:0 0 8px rgba(255,176,96,.5);}
+.r-hubble::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--hubble);cursor:pointer;box-shadow:0 0 8px rgba(96,208,192,.5);}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:.48rem;}
+.di{padding:.52rem;border-radius:2px;}
+.di .key{font-size:.52rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;}
+.di .val{font-size:.82rem;margin-top:.16rem;font-weight:600;}
+.di-o{background:rgba(127,200,248,.04);border:1px solid rgba(127,200,248,.1);} .v-o{color:var(--orbit);}
+.di-p{background:rgba(168,224,99,.04);border:1px solid rgba(168,224,99,.1);}  .v-p{color:var(--pend);}
+.di-st{background:rgba(160,96,255,.04);border:1px solid rgba(160,96,255,.1);} .v-st{color:var(--st);}
+.di-sn{background:rgba(255,176,96,.04);border:1px solid rgba(255,176,96,.1);} .v-sn{color:var(--snv);}
+.di-h{background:rgba(96,208,192,.04);border:1px solid rgba(96,208,192,.1);}  .v-h{color:var(--hubble);}
+.energy-row{display:flex;align-items:center;gap:.55rem;margin-bottom:.42rem;}
+.energy-label{font-size:.56rem;width:62px;color:var(--dim);}
+.ebar-bg{flex:1;height:5px;background:rgba(168,224,99,.06);border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.ebar-fill{height:100%;border-radius:3px;transition:width .05s;}
+.ep-fill{background:var(--pend-amber);} .ek-fill{background:var(--pend-blue);}
+.total-line{font-size:.56rem;color:var(--dim);text-align:right;margin-top:.12rem;}
+.total-line span{color:var(--pend);}
+.formula-block{margin-bottom:.85rem;}
+.formula-block:last-child{margin-bottom:0;}
+.formula-name{font-size:.57rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.25rem;}
+.formula-eq{font-family:'Playfair Display',serif;font-style:italic;font-size:1.18rem;color:#fff;padding:.26rem .62rem;letter-spacing:.03em;}
+.formula-vars{margin-top:.3rem;display:grid;grid-template-columns:1fr 1fr;gap:.1rem .55rem;}
+.fv{font-size:.57rem;color:var(--dim);line-height:1.5;}
+.fv b{color:var(--text);}
+.formula-insight{margin-top:.36rem;font-size:.58rem;line-height:1.6;padding:.26rem .58rem;}
+.fn-o{color:var(--orbit);} .feq-o{background:rgba(127,200,248,.04);border-left:2px solid var(--orbit);} .fi-o{color:rgba(127,200,248,.9);background:rgba(127,200,248,.05);border-left:2px solid rgba(127,200,248,.35);}
+.fn-p{color:var(--pend);}  .feq-p{background:rgba(168,224,99,.04);border-left:2px solid var(--pend);}   .fi-p{color:rgba(245,200,66,.9);background:rgba(168,224,99,.05);border-left:2px solid rgba(168,224,99,.35);}
+.fn-st{color:var(--st);}   .feq-st{background:rgba(160,96,255,.04);border-left:2px solid var(--st);}    .fi-st{color:#c090ff;background:rgba(160,96,255,.05);border-left:2px solid rgba(160,96,255,.35);}
+.fn-sn{color:var(--snv);}  .feq-sn{background:rgba(255,176,96,.04);border-left:2px solid var(--snv);}   .fi-sn{color:#ffcc80;background:rgba(255,176,96,.05);border-left:2px solid rgba(255,176,96,.35);}
+.fn-h{color:var(--hubble);}.feq-h{background:rgba(96,208,192,.04);border-left:2px solid var(--hubble);} .fi-h{color:rgba(96,208,192,.9);background:rgba(96,208,192,.05);border-left:2px solid rgba(96,208,192,.35);}
+
+/* Spacetime object selector */
+.obj-selector{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.1rem;}
+.obj-btn{display:flex;align-items:center;gap:.38rem;padding:.38rem .72rem;border-radius:3px;cursor:pointer;transition:all .22s;font-family:'Crimson Pro',serif;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(8,6,20,.7);}
+.obj-btn-rg{border:1px solid rgba(255,112,64,.22);color:#ff7040;} .obj-btn-sn{border:1px solid rgba(255,224,96,.22);color:#ffe060;} .obj-btn-bh{border:1px solid rgba(160,96,255,.22);color:#a060ff;}
+.ob-rg.sa{background:rgba(255,112,64,.12);border-color:#ff7040;box-shadow:0 0 12px rgba(255,112,64,.12);} .ob-sn.sa{background:rgba(255,224,96,.1);border-color:#ffe060;} .ob-bh.sa{background:rgba(160,96,255,.12);border-color:#a060ff;}
+.obj-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;} .dot-rg{background:#ff7040;box-shadow:0 0 6px #ff7040;} .dot-sn{background:#ffe060;box-shadow:0 0 6px #ffe060;} .dot-bh{background:transparent;border:2px solid #a060ff;box-shadow:0 0 6px #a060ff;}
+.st-oi{display:none;margin-top:.7rem;} .st-oi.vis{display:block;}
+.obj-stat{display:flex;justify-content:space-between;padding:.28rem 0;border-bottom:1px solid rgba(160,96,255,.06);font-size:.6rem;}
+.obj-stat:last-child{border-bottom:none;} .obj-stat .k{color:var(--dim);} .obj-stat .v{font-weight:600;}
+.v-rg{color:#ff7040;} .v-sn2{color:#ffe060;} .v-bh{color:#a060ff;}
+.spag-label{font-size:.55rem;color:var(--dim);display:flex;justify-content:space-between;margin-bottom:.3rem;}
+.spag-bar-bg{width:100%;height:7px;background:rgba(160,96,255,.06);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.spag-bar-fill{height:100%;border-radius:4px;transition:width .1s;background:linear-gradient(90deg,#4040ff,#a060ff,#ff4060);}
+.spag-status{font-size:.56rem;margin-top:.36rem;text-align:center;min-height:1rem;}
+.pill-dyn{border-radius:20px;background:rgba(8,10,15,.88);border:1px solid rgba(160,96,255,.3);color:#a060ff;}
+#stSpagOverlay,#snvSupOverlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:10;}
+#stSpagOverlay.vis,#snvSupOverlay.vis{display:flex;}
+.big-overlay-text{font-family:'Playfair Display',serif;font-size:clamp(1.2rem,3vw,2rem);text-shadow:0 0 30px rgba(255,64,96,.8);letter-spacing:.05em;animation:pulse .5s ease-in-out infinite alternate;}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+
+/* Supernova phase bar */
+.phase-bar{display:flex;flex-direction:column;gap:.38rem;}
+.phase-step{display:flex;align-items:center;gap:.48rem;font-size:.6rem;}
+.phase-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.2);}
+.balance-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.42rem;}
+.balance-label{font-size:.56rem;width:88px;color:var(--dim);}
+.bbar-bg{flex:1;height:6px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.bbar-fill{height:100%;border-radius:3px;transition:width .2s;}
+.press-fill{background:linear-gradient(90deg,#ff8020,#ffcc40);}
+.grav-fill{background:linear-gradient(90deg,#4080ff,#60c0ff);}
+
+/* Hubble galaxy list */
+.galaxy-list{display:flex;flex-direction:column;gap:.35rem;max-height:160px;overflow-y:auto;}
+.galaxy-row{display:flex;justify-content:space-between;align-items:center;font-size:.68rem;padding:.2rem 0;border-bottom:1px solid rgba(96,208,192,.06);}
+.galaxy-row:last-child{border-bottom:none;}
+.gname{color:var(--dim);}
+.gvel{font-weight:600;color:var(--hubble);}
+.gshift{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+
+/* ===== GLOSSARY MODAL ===== */
+#glossary{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:flex-end;padding:1rem;}
+#glossary.vis{display:flex;}
+.gloss-panel{background:#0a0d18;border:1px solid var(--border);border-radius:6px;width:340px;max-height:90vh;overflow-y:auto;padding:1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.gloss-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:.6rem;}
+.gloss-header h2{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text);}
+.gloss-close{background:transparent;border:none;color:var(--dim);font-size:1.2rem;cursor:pointer;transition:color .2s;}
+.gloss-close:hover{color:var(--text);}
+.gloss-term{margin-bottom:.9rem;padding-bottom:.9rem;border-bottom:1px solid rgba(150,200,255,.06);}
+.gloss-term:last-child{border-bottom:none;margin-bottom:0;}
+.gterm-name{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--text);margin-bottom:.25rem;}
+.gterm-tag{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;padding:.1rem .4rem;border-radius:10px;margin-left:.4rem;vertical-align:middle;}
+.gt-orbit{background:rgba(127,200,248,.12);color:var(--orbit);} .gt-pend{background:rgba(168,224,99,.12);color:var(--pend);} .gt-st{background:rgba(160,96,255,.12);color:var(--st);} .gt-snv{background:rgba(255,176,96,.12);color:var(--snv);} .gt-hubble{background:rgba(96,208,192,.12);color:var(--hubble);}
+.gterm-def{font-size:.82rem;color:var(--dim);line-height:1.7;}
+.gterm-link{font-size:.72rem;color:var(--orbit);font-style:italic;cursor:pointer;margin-top:.2rem;display:block;}
+.gterm-link:hover{color:var(--text);}
+.gloss-search{width:100%;background:rgba(150,200,255,.05);border:1px solid var(--border);color:var(--text);font-family:'Crimson Pro',serif;font-size:.85rem;padding:.4rem .7rem;border-radius:3px;outline:none;margin-bottom:1rem;}
+.gloss-search::placeholder{color:var(--dim);}
+
+/* ===== QUIZ MODAL ===== */
+#quiz{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(3,2,10,.85);backdrop-filter:blur(4px);}
+#quiz.vis{display:flex;}
+.quiz-panel{background:#0a0d18;border:1px solid var(--border);border-radius:8px;width:min(560px,95vw);max-height:90vh;overflow-y:auto;padding:1.8rem;}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.quiz-header h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);}
+.quiz-close{background:transparent;border:none;color:var(--dim);font-size:1.3rem;cursor:pointer;}
+.quiz-close:hover{color:var(--text);}
+.quiz-progress{display:flex;gap:.35rem;margin-bottom:1.4rem;}
+.qp-dot{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background .3s;}
+.qp-dot.done{background:var(--text);}
+.qp-dot.active{background:var(--text);opacity:.5;}
+.quiz-q{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--text);margin-bottom:.4rem;line-height:1.5;}
+.quiz-context{font-size:.8rem;font-style:italic;color:var(--dim);margin-bottom:1.1rem;line-height:1.6;}
+.quiz-options{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.2rem;}
+.quiz-opt{background:rgba(150,200,255,.04);border:1px solid var(--border);color:var(--text);font-family:'Crimson Pro',serif;font-size:.9rem;padding:.65rem 1rem;border-radius:3px;cursor:pointer;text-align:left;transition:all .2s;}
+.quiz-opt:hover{background:rgba(150,200,255,.1);border-color:rgba(150,200,255,.3);}
+.quiz-opt.correct{background:rgba(168,224,99,.15);border-color:var(--pend);color:var(--pend);}
+.quiz-opt.wrong{background:rgba(240,80,60,.1);border-color:rgba(240,80,60,.5);color:rgba(240,80,60,.9);}
+.quiz-feedback{font-size:.85rem;line-height:1.7;padding:.7rem;border-radius:3px;margin-bottom:1rem;display:none;}
+.quiz-feedback.vis{display:block;}
+.qf-correct{background:rgba(168,224,99,.08);border:1px solid rgba(168,224,99,.25);color:rgba(168,224,99,.9);}
+.qf-wrong{background:rgba(240,80,60,.06);border:1px solid rgba(240,80,60,.25);color:rgba(240,80,60,.9);}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;}
+.quiz-btn{background:rgba(150,200,255,.08);border:1px solid var(--border);color:var(--text);font-family:'Crimson Pro',serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1.2rem;cursor:pointer;border-radius:2px;transition:all .2s;}
+.quiz-btn:hover{background:rgba(150,200,255,.18);}
+.quiz-score{font-size:.8rem;color:var(--dim);}
+.quiz-final{text-align:center;padding:1rem 0;}
+.qf-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--text);margin-bottom:.5rem;}
+.qf-sub{font-size:.9rem;color:var(--dim);margin-bottom:1.2rem;line-height:1.6;}
+.qf-stars{font-size:2rem;margin-bottom:1rem;letter-spacing:.3rem;}
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="landing">
+  <div class="landing-title">Aprendiendo sobre Astronomía y Física</div>
+  <div class="landing-sub">Modelos de Ingeniero — Pensamiento Visual</div>
+  <div class="chapters-grid">
+    <div class="chapter-card ch-orbit" onclick="enterApp('orbit')">
+      <div class="ch-num">Capítulo I</div>
+      <div class="ch-title">Órbita Simple</div>
+      <div class="ch-desc">Un satélite rodea un planeta. El equilibrio perfecto entre velocidad y gravedad que mantiene todo en su lugar.</div>
+      <div class="ch-learned">Lo que aprendiste: la masa del planeta y la velocidad del satélite están atadas por una relación constante.</div>
+      <div class="ch-arrow">→</div>
+    </div>
+    <div class="chapter-card ch-pend" onclick="enterApp('pend')">
+      <div class="ch-num">Capítulo II</div>
+      <div class="ch-title">Péndulo Simple</div>
+      <div class="ch-desc">Un peso oscila sin fin — o casi. La energía no desaparece, solo cambia de forma continuamente.</div>
+      <div class="ch-learned">Lo que aprendiste: la masa no afecta el período. Solo la longitud de la cuerda manda.</div>
+      <div class="ch-arrow">→</div>
+    </div>
+    <div class="chapter-card ch-st" onclick="enterApp('st')">
+      <div class="ch-num">Capítulo III</div>
+      <div class="ch-title">Curvatura del Espacio</div>
+      <div class="ch-desc">Gigantes rojas, estrellas de neutrones, agujeros negros. La densidad deforma el tejido mismo del espacio.</div>
+      <div class="ch-learned">Lo que aprendiste: no es la masa sola — es la densidad. La espaguetización es real y predecible.</div>
+      <div class="ch-arrow">→</div>
+    </div>
+    <div class="chapter-card ch-snv" onclick="enterApp('snv')">
+      <div class="ch-num">Capítulo IV</div>
+      <div class="ch-title">Dinámica de Supernova</div>
+      <div class="ch-desc">El colapso más violento del universo. Millones de años de equilibrio destruidos en menos de un segundo por el hierro.</div>
+      <div class="ch-learned">Lo que aprendiste: el hierro no libera energía al fusionarse — consume. Eso rompe todo.</div>
+      <div class="ch-arrow">→</div>
+    </div>
+    <div class="chapter-card ch-hubble" onclick="enterApp('hubble')">
+      <div class="ch-num">Capítulo V</div>
+      <div class="ch-title">Ley de Hubble</div>
+      <div class="ch-desc">El universo se expande. Cada galaxia se aleja de nosotros, y las más lejanas se alejan más rápido.</div>
+      <div class="ch-learned">¡Nuevo! Descubre qué es el corrimiento al rojo y por qué el universo tiene una edad.</div>
+      <div class="ch-arrow">→</div>
+    </div>
+  </div>
+  <button class="landing-enter" onclick="enterApp('orbit')">Entrar al libro →</button>
+</div>
+
+<!-- ===== GLOSSARY MODAL ===== -->
+<div id="glossary">
+  <div class="gloss-panel">
+    <div class="gloss-header">
+      <h2>Glosario</h2>
+      <button class="gloss-close" onclick="toggleGlossary()">✕</button>
+    </div>
+    <input class="gloss-search" placeholder="Buscar término..." oninput="filterGlossary(this.value)">
+    <div id="glossTerms"></div>
+  </div>
+</div>
+
+<!-- ===== QUIZ MODAL ===== -->
+<div id="quiz">
+  <div class="quiz-panel">
+    <div class="quiz-header">
+      <h2 id="quizTitle">Quiz</h2>
+      <button class="quiz-close" onclick="closeQuiz()">✕</button>
+    </div>
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" style="display:none;">
+  <div class="site-header">
+    <h1>Aprendiendo sobre Astronomía y Física</h1>
+    <p>Modelos de Ingeniero — Pensamiento Visual</p>
+    <div class="header-actions">
+      <button class="hbtn" onclick="document.getElementById('landing').classList.remove('hidden');document.getElementById('landing').style.display='flex'">← Índice</button>
+      <button class="hbtn" onclick="toggleGlossary()">Glosario</button>
+      <button class="hbtn" onclick="openQuiz(activeTab)">Quiz del capítulo</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab a-orbit" id="tab-orbit" onclick="switchTab('orbit')"><span class="tab-dot"></span>Órbita</button>
+    <button class="tab" id="tab-pend"  onclick="switchTab('pend')"><span class="tab-dot"></span>Péndulo</button>
+    <button class="tab" id="tab-st"    onclick="switchTab('st')"><span class="tab-dot"></span>Curvatura</button>
+    <button class="tab" id="tab-snv"   onclick="switchTab('snv')"><span class="tab-dot"></span>Supernova</button>
+    <button class="tab" id="tab-hubble" onclick="switchTab('hubble')"><span class="tab-dot"></span>Hubble</button>
+  </div>
+
+  <!-- ORBIT PANEL -->
+  <div class="panel visible" id="panel-orbit">
+    <div class="main-grid">
+      <div class="canvas-wrap" style="background:radial-gradient(ellipse at center,rgba(10,25,50,.85) 0%,#04070f 70%);">
+        <canvas id="orbitCanvas"></canvas>
+        <div class="status-strip">
+          <div class="pill" id="oStatus" style="color:var(--orbit);border-color:rgba(127,200,248,.3)">● Órbita Estable</div>
+          <div class="pill" id="oCount" style="color:var(--orbit);border-color:rgba(127,200,248,.3)">Vueltas: 0</div>
+        </div>
+        <div class="controls">
+          <button class="btn bo on" id="oBtnPlay" onclick="oTogglePlay()">Pausar</button>
+          <button class="btn bo" onclick="oReset()">Reiniciar</button>
+          <button class="btn bo on" id="oBtnTrail" onclick="oToggleTrail()">Traza: ON</button>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="card">
+          <div class="card-label">Variables</div>
+          <div class="slider-item"><label>Velocidad inicial <span id="oVelLbl" style="color:var(--orbit)">1.0×</span></label><input type="range" class="r-orbit" min=".3" max="2" step=".05" value="1" oninput="oOnVel(this.value)"></div>
+          <div class="slider-item"><label>Masa del planeta <span id="oMassLbl" style="color:var(--orbit)">1.0×</span></label><input type="range" class="r-orbit" min=".3" max="2.5" step=".05" value="1" oninput="oOnMass(this.value)"></div>
+          <div class="slider-item"><label>Distancia inicial <span id="oDistLbl" style="color:var(--orbit)">1.0×</span></label><input type="range" class="r-orbit" min=".5" max="2" step=".05" value="1" oninput="oOnDist(this.value)"></div>
+        </div>
+        <div class="card"><div class="card-label">Tiempo Real</div><div class="data-grid">
+          <div class="di di-o"><div class="key">Velocidad</div><div class="val v-o" id="oDVel">—</div></div>
+          <div class="di di-o"><div class="key">Distancia</div><div class="val v-o" id="oDDist">—</div></div>
+          <div class="di di-o"><div class="key">Fuerza G</div><div class="val v-o" id="oDForce">—</div></div>
+          <div class="di di-o"><div class="key">Energía</div><div class="val v-o" id="oDEnergy">—</div></div>
+        </div></div>
+        <div class="card"><div class="card-label">Fórmulas</div>
+          <div class="formula-block"><div class="formula-name fn-o">Fuerza Gravitacional</div><div class="formula-eq feq-o">F = G · M · m / r²</div><div class="formula-vars"><div class="fv"><b>r</b> distancia</div><div class="fv"><b>M</b> masa planeta</div></div><div class="formula-insight fi-o">Si r se duplica → F cae 4 veces.</div></div>
+          <div class="formula-block"><div class="formula-name fn-o">Velocidad Orbital</div><div class="formula-eq feq-o">v = √(G · M / r)</div><div class="formula-vars"><div class="fv"><b>v</b> velocidad exacta</div><div class="fv"><b>M</b> masa planeta</div></div><div class="formula-insight fi-o">Más masa → más velocidad necesaria.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENDULUM PANEL -->
+  <div class="panel" id="panel-pend">
+    <div class="main-grid">
+      <div class="canvas-wrap" style="background:radial-gradient(ellipse at 50% 0%,rgba(168,224,99,.04) 0%,#080a06 70%);">
+        <canvas id="pendCanvas"></canvas>
+        <div class="status-strip">
+          <div class="pill" id="pStatus" style="color:var(--pend);border-color:rgba(168,224,99,.3)">● Oscilando</div>
+          <div class="pill" id="pPeriod" style="color:var(--pend);border-color:rgba(168,224,99,.3)">T = —</div>
+        </div>
+        <div class="controls">
+          <button class="btn bp on" id="pBtnPlay" onclick="pTogglePlay()">Pausar</button>
+          <button class="btn bp" onclick="pReset()">Reiniciar</button>
+          <button class="btn bp on" id="pBtnFric" onclick="pToggleFric()">Fricción: ON</button>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="card">
+          <div class="card-label">Variables</div>
+          <div class="slider-item"><label>Ángulo inicial <span id="pAngLbl" style="color:var(--pend-amber)">45°</span></label><input type="range" class="r-pend" min="5" max="170" step="1" value="45" oninput="pOnAngle(this.value)"></div>
+          <div class="slider-item"><label>Longitud cuerda <span id="pLenLbl" style="color:var(--pend-amber)">1.0×</span></label><input type="range" class="r-pend" min=".4" max="1.8" step=".05" value="1" oninput="pOnLen(this.value)"></div>
+          <div class="slider-item"><label>Masa <span id="pMassLbl" style="color:var(--pend-amber)">1.0×</span></label><input type="range" class="r-pend" min=".3" max="3" step=".1" value="1" oninput="pOnMass(this.value)"></div>
+        </div>
+        <div class="card"><div class="card-label">Energía en Tiempo Real</div>
+          <div class="energy-row"><div class="energy-label">Potencial Ep</div><div class="ebar-bg"><div class="ebar-fill ep-fill" id="epBar" style="width:100%"></div></div></div>
+          <div class="energy-row"><div class="energy-label">Cinética Ek</div><div class="ebar-bg"><div class="ebar-fill ek-fill" id="ekBar" style="width:0%"></div></div></div>
+          <div class="total-line">Total: <span id="totalE">—</span></div>
+        </div>
+        <div class="card"><div class="card-label">Tiempo Real</div><div class="data-grid">
+          <div class="di di-p"><div class="key">Ángulo θ</div><div class="val v-p" id="pDAngle">—</div></div>
+          <div class="di di-p"><div class="key">Velocidad</div><div class="val v-p" id="pDVel">—</div></div>
+          <div class="di di-p"><div class="key">Ep</div><div class="val v-p" id="pDEp">—</div></div>
+          <div class="di di-p"><div class="key">Ek</div><div class="val v-p" id="pDEk">—</div></div>
+        </div></div>
+        <div class="card"><div class="card-label">Fórmulas</div>
+          <div class="formula-block"><div class="formula-name fn-p">Período</div><div class="formula-eq feq-p">T = 2π √(L / g)</div><div class="formula-vars"><div class="fv"><b>L</b> longitud</div><div class="fv"><b>m</b> no aparece</div></div><div class="formula-insight fi-p">La masa no está en la fórmula. Pruébalo.</div></div>
+          <div class="formula-block"><div class="formula-name fn-p">Conservación</div><div class="formula-eq feq-p">Ep + Ek = cte</div><div class="formula-vars"><div class="fv"><b>Ep</b> = mgh</div><div class="fv"><b>Ek</b> = ½mv²</div></div><div class="formula-insight fi-p">En el extremo: Ep max, Ek=0. En el centro: al revés.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPACETIME PANEL -->
+  <div class="panel" id="panel-st">
+    <div class="main-grid">
+      <div class="canvas-wrap" style="background:#03020a;">
+        <canvas id="stCanvas"></canvas>
+        <div id="stSpagOverlay"><div class="big-overlay-text" style="color:#ff4060;">Espaguetización</div></div>
+        <div class="status-strip">
+          <div class="pill pill-dyn" id="stStatus">● En reposo</div>
+          <div class="pill pill-dyn" id="stSchwarz">Sin horizonte</div>
+        </div>
+        <div class="controls">
+          <button class="btn bst on" id="stBtnPlay" onclick="stTogglePlay()">Pausar</button>
+          <button class="btn bst" onclick="stLaunch()">Lanzar</button>
+          <button class="btn bst" onclick="stReset()">Reiniciar</button>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="card"><div class="card-label">Objeto Masivo</div>
+          <div class="obj-selector">
+            <button class="obj-btn obj-btn-rg ob-rg sa" id="stbtn-rg" onclick="stSel('rg')"><div class="obj-dot dot-rg"></div>Gigante</button>
+            <button class="obj-btn obj-btn-sn ob-sn" id="stbtn-sn" onclick="stSel('sn')"><div class="obj-dot dot-sn"></div>Neutrones</button>
+            <button class="obj-btn obj-btn-bh ob-bh" id="stbtn-bh" onclick="stSel('bh')"><div class="obj-dot dot-bh"></div>Ag.Negro</button>
+          </div>
+          <div class="st-oi vis" id="stinfo-rg"><div class="obj-stat"><span class="k">Densidad</span><span class="v v-rg">Muy baja</span></div><div class="obj-stat"><span class="k">Horizonte</span><span class="v v-rg">No existe</span></div></div>
+          <div class="st-oi" id="stinfo-sn"><div class="obj-stat"><span class="k">Densidad</span><span class="v v-sn2">Extrema</span></div><div class="obj-stat"><span class="k">Horizonte</span><span class="v v-sn2">No existe aún</span></div></div>
+          <div class="st-oi" id="stinfo-bh"><div class="obj-stat"><span class="k">Densidad</span><span class="v v-bh">Infinita</span></div><div class="obj-stat"><span class="k">Horizonte</span><span class="v v-bh">Existe — sin retorno</span></div></div>
+        </div>
+        <div class="card"><div class="card-label">Trayectoria</div>
+          <div class="slider-item"><label>Velocidad <span id="stVelLbl" style="color:var(--st)">1.0×</span></label><input type="range" class="r-st" min=".2" max="2.2" step=".05" value="1" oninput="stOnVel(this.value)"></div>
+          <div class="slider-item"><label>Ángulo <span id="stAngLbl" style="color:var(--st)">90°</span></label><input type="range" class="r-st" min="10" max="170" step="5" value="90" oninput="stOnAngle(this.value)"></div>
+        </div>
+        <div class="card"><div class="card-label">Fuerza de Marea</div>
+          <div class="spag-label"><span>Tensión sobre objeto</span><span id="stSpagPct">0%</span></div>
+          <div class="spag-bar-bg"><div class="spag-bar-fill" id="stSpagBar" style="width:0%"></div></div>
+          <div class="spag-status" id="stSpagSt">—</div>
+        </div>
+        <div class="card"><div class="card-label">Tiempo Real</div><div class="data-grid">
+          <div class="di di-st"><div class="key">Distancia</div><div class="val v-st" id="stDDist">—</div></div>
+          <div class="di di-st"><div class="key">Velocidad</div><div class="val v-st" id="stDVel">—</div></div>
+          <div class="di di-st"><div class="key">Fuerza G</div><div class="val v-st" id="stDForce">—</div></div>
+          <div class="di di-st"><div class="key">Rs</div><div class="val v-st" id="stDRs">N/A</div></div>
+        </div></div>
+        <div class="card"><div class="card-label">Fórmulas</div>
+          <div class="formula-block"><div class="formula-name fn-st">Radio de Schwarzschild</div><div class="formula-eq feq-st">Rs = 2GM / c²</div><div class="formula-vars"><div class="fv"><b>Rs</b> horizonte</div><div class="fv"><b>c</b> vel. luz</div></div><div class="formula-insight fi-st">Más masa concentrada → Rs mayor.</div></div>
+          <div class="formula-block"><div class="formula-name fn-st">Fuerza de Marea</div><div class="formula-eq feq-st">ΔF = 2GMmΔr / r³</div><div class="formula-vars"><div class="fv"><b>r³</b> cae muy rápido</div><div class="fv"><b>Δr</b> tamaño objeto</div></div><div class="formula-insight fi-st">Espaguetización cuando ΔF supera resistencia estructural.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPERNOVA PANEL -->
+  <div class="panel" id="panel-snv">
+    <div class="main-grid">
+      <div class="canvas-wrap" style="background:#03020a;">
+        <canvas id="snvCanvas"></canvas>
+        <div id="snvSupOverlay"><div class="big-overlay-text" style="color:#fff;text-shadow:0 0 40px rgba(255,220,100,.9);">SUPERNOVA</div></div>
+        <div class="status-strip">
+          <div class="pill" id="snvStatus" style="color:var(--snv);border-color:rgba(255,176,96,.3)">● Equilibrio Hidrostático</div>
+          <div class="pill" id="snvFuelPill" style="color:var(--snv);border-color:rgba(255,176,96,.3)">Hidrógeno</div>
+        </div>
+        <div class="controls">
+          <button class="btn bsn on" id="snvBtnPlay" onclick="snvTogglePlay()">Pausar</button>
+          <button class="btn bsn" onclick="snvTriggerCollapse()">¡Colapso!</button>
+          <button class="btn bsn" onclick="snvInitCanvas();snvReset();snvPlaying&&snvLoop()">Reiniciar</button>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="card"><div class="card-label">Fases</div><div class="phase-bar" id="snvPhasebar"></div></div>
+        <div class="card"><div class="card-label">Variables</div>
+          <div class="slider-item"><label>Masa estrella <span id="snvMassLbl" style="color:var(--snv)">1.0×</span></label><input type="range" class="r-snv" min=".8" max="2.5" step=".1" value="1" oninput="snvOnMass(this.value)"></div>
+          <div class="slider-item"><label>Velocidad sim. <span id="snvSpeedLbl" style="color:var(--snv)">1.0×</span></label><input type="range" class="r-snv" min=".3" max="4" step=".1" value="1" oninput="snvOnSpeed(this.value)"></div>
+        </div>
+        <div class="card"><div class="card-label">Balance de Fuerzas</div>
+          <div class="balance-row"><div class="balance-label">Presión Rad.</div><div class="bbar-bg"><div class="bbar-fill press-fill" id="snvPressBar" style="width:100%"></div></div></div>
+          <div class="balance-row"><div class="balance-label">Gravedad</div><div class="bbar-bg"><div class="bbar-fill grav-fill" id="snvGravBar" style="width:33%"></div></div></div>
+        </div>
+        <div class="card"><div class="card-label">Tiempo Real</div><div class="data-grid">
+          <div class="di di-sn"><div class="key">Presión</div><div class="val v-sn" id="snvDPress">—</div></div>
+          <div class="di di-sn"><div class="key">Gravedad</div><div class="val v-sn" id="snvDGrav">—</div></div>
+          <div class="di di-sn"><div class="key">Combustible</div><div class="val v-sn" id="snvDFuel">—</div></div>
+          <div class="di di-sn"><div class="key">Hierro</div><div class="val v-sn" id="snvDIron">—</div></div>
+        </div>
+        <div style="margin-top:.55rem;display:flex;justify-content:space-between;font-size:.68rem;"><span style="color:var(--dim)">Remanente:</span><span id="snvDRemnant" style="font-weight:600">—</span></div>
+        </div>
+        <div class="card"><div class="card-label">Fórmulas</div>
+          <div class="formula-block"><div class="formula-name fn-sn">Límite de Chandrasekhar</div><div class="formula-eq feq-sn">M_Ch ≈ 1.4 M☉</div><div class="formula-vars"><div class="fv"><b>&gt;1.4 M☉</b> colapsa</div><div class="fv"><b>&gt;3 M☉</b> ag. negro</div></div><div class="formula-insight fi-sn">Sube la masa al máximo — observa qué remanente queda.</div></div>
+          <div class="formula-block"><div class="formula-name fn-sn">Equilibrio Hidrostático</div><div class="formula-eq feq-sn">dP/dr = −ρg(r)</div><div class="formula-vars"><div class="fv"><b>P</b> presión capa</div><div class="fv"><b>ρ</b> densidad local</div></div><div class="formula-insight fi-sn">Balance perfecto durante millones de años. El hierro lo rompe.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUBBLE PANEL -->
+  <div class="panel" id="panel-hubble">
+    <div class="main-grid">
+      <div class="canvas-wrap" style="background:#02040a;">
+        <canvas id="hubbleCanvas"></canvas>
+        <div class="status-strip">
+          <div class="pill" id="hubbleStatus" style="color:var(--hubble);border-color:rgba(96,208,192,.3)">● Universo en Expansión</div>
+          <div class="pill" id="hubbleAgePill" style="color:var(--hubble);border-color:rgba(96,208,192,.3)">Edad: —</div>
+        </div>
+        <div class="controls">
+          <button class="btn bh on" id="hBtnPlay" onclick="hTogglePlay()">Pausar</button>
+          <button class="btn bh" onclick="hReset()">Reiniciar</button>
+          <button class="btn bh on" id="hBtnRedshift" onclick="hToggleRedshift()">Corrimiento: ON</button>
+        </div>
+      </div>
+      <div class="sidebar">
+        <div class="card"><div class="card-label">Variables</div>
+          <div class="slider-item"><label>Constante de Hubble H₀ <span id="hH0Lbl" style="color:var(--hubble)">70</span></label><input type="range" class="r-hubble" min="20" max="150" step="5" value="70" oninput="hOnH0(this.value)"></div>
+          <div class="slider-item"><label>Densidad de galaxias <span id="hDensLbl" style="color:var(--hubble)">Media</span></label><input type="range" class="r-hubble" min="1" max="3" step="1" value="2" oninput="hOnDens(this.value)"></div>
+        </div>
+        <div class="card"><div class="card-label">Galaxias Cercanas</div><div class="galaxy-list" id="galaxyList"></div></div>
+        <div class="card"><div class="card-label">Tiempo Real</div><div class="data-grid">
+          <div class="di di-h"><div class="key">H₀ actual</div><div class="val v-h" id="hDH0">—</div></div>
+          <div class="di di-h"><div class="key">Vel. máx.</div><div class="val v-h" id="hDVmax">—</div></div>
+          <div class="di di-h"><div class="key">Universo obs.</div><div class="val v-h" id="hDRadius">—</div></div>
+          <div class="di di-h"><div class="key">Edad estim.</div><div class="val v-h" id="hDAge">—</div></div>
+        </div></div>
+        <div class="card"><div class="card-label">Fórmulas</div>
+          <div class="formula-block"><div class="formula-name fn-h">Ley de Hubble</div><div class="formula-eq feq-h">v = H₀ × d</div><div class="formula-vars"><div class="fv"><b>v</b> velocidad recesión</div><div class="fv"><b>H₀</b> cte. de Hubble</div><div class="fv"><b>d</b> distancia</div><div class="fv"><b>~70</b> km/s/Mpc</div></div><div class="formula-insight fi-h">Galaxias más lejanas se alejan más rápido. No hay centro — todo se aleja de todo.</div></div>
+          <div class="formula-block"><div class="formula-name fn-h">Corrimiento al Rojo</div><div class="formula-eq feq-h">z = v / c</div><div class="formula-vars"><div class="fv"><b>z</b> redshift</div><div class="fv"><b>c</b> vel. luz</div></div><div class="formula-insight fi-h">Luz estirada por expansión → galaxias se ven más rojas. Activa el corrimiento para verlo.</div></div>
+          <div class="formula-block"><div class="formula-name fn-h">Edad del Universo</div><div class="formula-eq feq-h">t ≈ 1 / H₀</div><div class="formula-vars"><div class="fv"><b>t</b> edad estimada</div></div><div class="formula-insight fi-h">Con H₀=70 → t≈14 mil millones de años. Cambia H₀ y observa cómo cambia la edad.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end #app -->
+
+<script>
+// ===== GLOSSARY DATA =====
+const GLOSSARY = [
+  {term:"Radio de Schwarzschild",tag:"st",def:"La distancia al centro de un objeto masivo donde la curvatura del espacio-tiempo es tan extrema que ni la luz puede escapar. Define el borde del horizonte de eventos de un agujero negro.",link:"st"},
+  {term:"Equilibrio Hidrostático",tag:"snv",def:"El estado de una estrella donde la presión de radiación hacia afuera equilibra exactamente la fuerza gravitacional hacia adentro. Puede durar millones de años hasta que se agota el combustible nuclear.",link:"snv"},
+  {term:"Espaguetización",tag:"st",def:"El proceso por el cual un objeto es estirado verticalmente y comprimido lateralmente al acercarse a un agujero negro. La diferencia de fuerza gravitacional entre los extremos del objeto es tan brutal que lo destroza.",link:"st"},
+  {term:"Conservación de Energía",tag:"pend",def:"Principio fundamental que establece que la energía total de un sistema aislado permanece constante. En el péndulo, la energía potencial y cinética se intercambian constantemente pero su suma no varía.",link:"pend"},
+  {term:"Período de Oscilación",tag:"pend",def:"El tiempo que tarda un péndulo en completar un ciclo completo de ida y vuelta. Depende solo de la longitud de la cuerda y la gravedad — no de la masa ni del ángulo para oscilaciones pequeñas.",link:"pend"},
+  {term:"Velocidad Orbital",tag:"orbit",def:"La velocidad exacta que necesita un satélite para mantener una órbita circular. Si va más rápido, la órbita se agranda o escapa. Si va más lento, se encoge o cae. Depende de la masa del planeta y la distancia.",link:"orbit"},
+  {term:"Fuerza de Marea",tag:"st",def:"La diferencia de fuerza gravitacional entre dos puntos separados de un objeto. Es lo que causa las mareas en la Tierra y la espaguetización cerca de agujeros negros. Crece con el cubo inverso de la distancia.",link:"st"},
+  {term:"Límite de Chandrasekhar",tag:"snv",def:"La masa máxima que puede tener el núcleo de una estrella antes de colapsar inevitablemente: aproximadamente 1.4 masas solares. Por encima de este límite, ninguna presión puede detener el colapso gravitacional.",link:"snv"},
+  {term:"Corrimiento al Rojo",tag:"hubble",def:"El fenómeno por el cual la luz de las galaxias que se alejan de nosotros se desplaza hacia longitudes de onda más largas (más rojas). Es la prueba observacional de que el universo se expande.",link:"hubble"},
+  {term:"Constante de Hubble",tag:"hubble",def:"El parámetro que relaciona la velocidad de alejamiento de las galaxias con su distancia. Se mide en kilómetros por segundo por megapársec. Su valor actual es aproximadamente 70 km/s/Mpc.",link:"hubble"},
+  {term:"Horizonte de Eventos",tag:"st",def:"La frontera imaginaria alrededor de un agujero negro más allá de la cual nada, ni siquiera la luz, puede escapar. No es una superficie física sino un punto de no retorno definido por el radio de Schwarzschild.",link:"st"},
+  {term:"Fusión Nuclear",tag:"snv",def:"El proceso por el cual dos núcleos atómicos se fusionan formando un núcleo más pesado y liberando energía. Es la fuente de energía de las estrellas. Solo funciona hasta el hierro — fusionar hierro consume energía en vez de liberarla.",link:"snv"},
+  {term:"Ley de Hubble",tag:"hubble",def:"La relación lineal entre la velocidad de alejamiento de una galaxia y su distancia a nosotros: v = H₀ × d. Implica que el universo se expande uniformemente en todas direcciones sin tener un centro específico.",link:"hubble"},
+  {term:"Densidad",tag:"st",def:"La cantidad de masa contenida en un volumen dado. Es el factor determinante de la curvatura del espacio-tiempo: no importa solo cuánta masa hay, sino qué tan concentrada está. Un agujero negro es masa infinitamente densa.",link:"st"},
+];
+
+let glossaryVisible=false;
+function toggleGlossary(){glossaryVisible=!glossaryVisible;document.getElementById('glossary').classList.toggle('vis',glossaryVisible);if(glossaryVisible)renderGlossary('');}
+function filterGlossary(q){renderGlossary(q);}
+function renderGlossary(q){
+  const terms=GLOSSARY.filter(t=>!q||t.term.toLowerCase().includes(q.toLowerCase())||t.def.toLowerCase().includes(q.toLowerCase()));
+  const tagColors={'orbit':'gt-orbit','pend':'gt-pend','st':'gt-st','snv':'gt-snv','hubble':'gt-hubble'};
+  document.getElementById('glossTerms').innerHTML=terms.map(t=>`
+    <div class="gloss-term">
+      <div class="gterm-name">${t.term}<span class="gterm-tag ${tagColors[t.tag]}">${t.tag}</span></div>
+      <div class="gterm-def">${t.def}</div>
+      <span class="gterm-link" onclick="switchTab('${t.link}');toggleGlossary()">Ver modelo →</span>
+    </div>`).join('');
+}
+
+// ===== QUIZ DATA =====
+const QUIZZES={
+  orbit:[
+    {q:"¿Qué variable es la más importante para mantener una órbita circular estable?",ctx:"Recuerda que la velocidad orbital depende de dos factores.",opts:["La masa del satélite","El equilibrio entre velocidad y fuerza gravitacional","El color del planeta","La temperatura del sistema"],correct:1,feedback:"Exacto. La velocidad debe ser exactamente √(GM/r). Demasiado rápida escapa, demasiado lenta cae."},
+    {q:"Si duplicas la distancia de la órbita, ¿cómo cambia la fuerza gravitacional?",ctx:"Usa la fórmula F = G·M·m / r²",opts:["Se duplica","Se reduce a la mitad","Se reduce a un cuarto","Se mantiene igual"],correct:2,feedback:"Correcto. r² en el denominador significa que si r×2, la fuerza cae ÷4. Es una relación de cuadrado inverso."},
+    {q:"¿Qué le pasa al satélite si su velocidad es demasiado alta?",ctx:"Piensa en los extremos del sistema.",opts:["Cae al planeta","Orbita más rápido","Escapa del sistema","Se detiene"],correct:2,feedback:"Sí. Por encima de la velocidad de escape, la gravedad no es suficiente para mantenerlo en órbita."},
+    {q:"¿Qué es constante en una órbita circular perfecta?",ctx:"Piensa en qué cosas no cambian durante el movimiento.",opts:["Solo la velocidad","Solo la distancia","Velocidad, distancia y energía total","Solo la masa"],correct:2,feedback:"Correcto. En órbita circular ideal, r y |v| son constantes, y la energía total se conserva."},
+    {q:"Aumentas la masa del planeta. Para mantener la órbita al mismo radio, ¿qué debes hacer con la velocidad?",ctx:"Usa v = √(GM/r)",opts:["Reducirla","Mantenerla igual","Aumentarla","No importa la masa"],correct:2,feedback:"Exacto. v = √(GM/r) — más M significa más v necesaria. Es la relación que descubriste con el slider."},
+  ],
+  pend:[
+    {q:"Duplicas la masa del péndulo. ¿Qué pasa con el período T?",ctx:"T = 2π √(L/g)",opts:["Se duplica","Se reduce a la mitad","No cambia","Se vuelve impredecible"],correct:2,feedback:"Correcto. La masa no aparece en la fórmula del período. Galileo lo descubrió observando una lámpara."},
+    {q:"¿En qué punto del balanceo tiene el péndulo máxima energía cinética?",ctx:"Recuerda la relación Ep + Ek = constante",opts:["En el extremo izquierdo","En el extremo derecho","En el punto más bajo del arco","A mitad del camino"],correct:2,feedback:"Sí. En el punto más bajo, la altura h=0, entonces Ep=mgh=0, y toda la energía es cinética."},
+    {q:"¿Qué efecto tiene la fricción del aire en el péndulo real?",ctx:"Observa las barras de energía con fricción ON.",opts:["Solo afecta la velocidad máxima","Reduce gradualmente la energía total del sistema","No tiene efecto en el período","Solo afecta el ángulo máximo"],correct:1,feedback:"Exacto. La fricción disipa la energía total. Las barras se van achicando juntas — el sistema pierde energía al ambiente."},
+    {q:"Si cuadruplicás la longitud de la cuerda, ¿cómo cambia el período?",ctx:"T = 2π √(L/g) — piensa qué pasa con √4",opts:["Se cuadruplica","Se duplica","Se reduce a la mitad","No cambia"],correct:1,feedback:"Correcto. √(4L) = 2√L, entonces T se duplica. La relación es de raíz cuadrada, no lineal."},
+    {q:"¿Qué pasa cuando el ángulo inicial supera ~170°?",ctx:"Piensa en los extremos del sistema.",opts:["El péndulo oscila más rápido","El péndulo se convierte en rotación continua","El péndulo se detiene inmediatamente","El período se vuelve infinito"],correct:1,feedback:"Exacto. Con suficiente energía, el péndulo deja de oscilar y comienza a girar completo — cambia de naturaleza."},
+  ],
+  st:[
+    {q:"¿Por qué un agujero negro curva el espacio más que una gigante roja de igual masa?",ctx:"Piensa en la variable que modelaste como determinante.",opts:["Porque tiene más masa","Porque tiene mayor densidad — misma masa en volumen mucho menor","Porque está más caliente","Porque gira más rápido"],correct:1,feedback:"Correcto. La densidad es clave. Misma masa en volumen infinitesimalmente pequeño genera curvatura infinita."},
+    {q:"¿Qué define el horizonte de eventos de un agujero negro?",ctx:"Radio de Schwarzschild: Rs = 2GM/c²",opts:["La temperatura máxima","El radio donde la velocidad de escape iguala la velocidad de la luz","La zona de mayor gravedad","El límite donde comienza la espaguetización"],correct:1,feedback:"Exacto. En r=Rs, la velocidad de escape = c. Más adentro, ni la luz escapa. Es el punto de no retorno."},
+    {q:"¿Por qué la espaguetización ocurre antes de cruzar el horizonte?",ctx:"ΔF = 2GMmΔr / r³",opts:["Porque la temperatura es muy alta","Porque la diferencia de fuerza gravitacional entre extremos del objeto supera su resistencia estructural","Porque la presión del espacio es muy baja","Porque el tiempo se detiene"],correct:1,feedback:"Sí. La fuerza de marea ΔF crece con r³ al acercarse. En algún punto supera la cohesión del objeto y lo desgarra."},
+    {q:"Aumentas la masa del agujero negro. ¿Qué pasa con el radio de Schwarzschild?",ctx:"Rs = 2GM/c²",opts:["Se mantiene igual","Disminuye","Aumenta proporcionalmente","Desaparece"],correct:2,feedback:"Correcto. Rs es directamente proporcional a M. El doble de masa = el doble de Rs = horizonte más grande."},
+    {q:"¿Por qué la gigante roja no tiene horizonte de eventos aunque tenga un Rs calculable?",ctx:"Piensa en la relación entre el Rs y el radio físico del objeto.",opts:["Porque su temperatura es muy baja","Porque su superficie física está más afuera que su Rs","Porque no tiene suficiente masa","Porque rota muy lento"],correct:1,feedback:"Exacto. El Rs existe matemáticamente, pero la superficie estelar lo supera. No hay horizonte porque la materia ocupa ese espacio."},
+  ],
+  snv:[
+    {q:"¿Por qué el hierro es el elemento que desencadena el colapso?",ctx:"Piensa en qué hace diferente la fusión del hierro.",opts:["Porque es el elemento más pesado","Porque su fusión consume energía en vez de liberarla","Porque es radiactivo","Porque reacciona con el hidrógeno"],correct:1,feedback:"Correcto. El hierro es el elemento de mayor estabilidad nuclear. Fusionarlo requiere energía — no la libera. La presión colapsa."},
+    {q:"¿Qué determina si el remanente de la supernova es estrella de neutrones o agujero negro?",ctx:"Límite de Chandrasekhar: ~1.4 M☉",opts:["La temperatura del núcleo","La velocidad de la onda de choque","La masa del núcleo remanente","El tipo de combustible que tenía"],correct:2,feedback:"Sí. Si la masa del núcleo supera ~3 M☉, ninguna presión puede detenerlo — se forma un agujero negro."},
+    {q:"¿Cuánto tiempo tarda el colapso del núcleo una vez que comienza?",ctx:"Este fue el dato más sorprendente del modelo.",opts:["Millones de años","Siglos","Años","Menos de un segundo"],correct:3,feedback:"Exacto. El equilibrio que duró millones de años se rompe en menos de un segundo. De los sistemas más violentos del universo."},
+    {q:"¿Qué genera la onda de choque de la supernova?",ctx:"Piensa en qué pasa cuando el núcleo colapsa hasta que no puede comprimirse más.",opts:["La presión del gas externo","El rebote del núcleo cuando los neutrones ya no pueden comprimirse más","La explosión del hierro","La colisión con el espacio vacío"],correct:1,feedback:"Correcto. El núcleo rebota al alcanzar densidad nuclear. Esa onda expulsa las capas externas a 10,000 km/s."},
+    {q:"¿Por qué el hierro en tu sangre probablemente vino de una supernova?",ctx:"Piensa en qué expulsa una supernova al espacio.",opts:["Porque la Tierra capturó gases del Sol","Porque la onda de choque expulsa todos los elementos sintetizados al espacio interestelar","Porque el hierro se forma en el espacio vacío","Porque los agujeros negros lo emiten"],correct:1,feedback:"Exacto. La supernova expulsa toda la materia de las capas externas. Ese material forma nebulosas, luego nuevas estrellas y planetas. Somos polvo de estrella."},
+  ],
+  hubble:[
+    {q:"Según la Ley de Hubble, si una galaxia está el doble de lejos, ¿cómo se aleja?",ctx:"v = H₀ × d",opts:["A la misma velocidad","Al doble de velocidad","A la mitad de velocidad","No hay relación"],correct:1,feedback:"Correcto. v = H₀×d es lineal. Doble distancia = doble velocidad. Sube H₀ y observa el efecto."},
+    {q:"¿Dónde está el centro del universo desde el que todo se aleja?",ctx:"Observa la simulación desde distintas perspectivas.",opts:["En la Vía Láctea","En el punto del Big Bang","No existe un centro — todo se aleja de todo","En el agujero negro más masivo"],correct:2,feedback:"Correcto. No hay centro. Desde cualquier galaxia, todas las demás se alejan. El espacio mismo se expande entre ellas."},
+    {q:"¿Qué es el corrimiento al rojo (redshift)?",ctx:"z = v/c",opts:["El color de las estrellas viejas","El desplazamiento de la luz hacia longitudes de onda más largas por la expansión del universo","La temperatura de las galaxias lejanas","El efecto del polvo interestelar"],correct:1,feedback:"Sí. La expansión estira la luz en camino hacia nosotros. Más lejos = más roja. Es como el efecto Doppler pero causado por expansión del espacio."},
+    {q:"Si el H₀ real fuera mayor (universo expandiéndose más rápido), ¿qué implicaría para la edad del universo?",ctx:"t ≈ 1/H₀",opts:["Sería más viejo","Sería más joven","No cambiaría","Sería infinito"],correct:1,feedback:"Correcto. Mayor H₀ = t = 1/H₀ más pequeño = universo más joven. Esta tensión en la medición de H₀ es uno de los grandes problemas de la cosmología actual."},
+    {q:"¿Por qué hay galaxias que nunca podremos observar aunque el universo sea finito en edad?",ctx:"Piensa en la velocidad de la luz y la expansión.",opts:["Porque están detrás de agujeros negros","Porque la expansión las aleja más rápido que lo que la luz puede alcanzarnos","Porque son invisibles","Porque ya dejaron de existir"],correct:1,feedback:"Exacto. Más allá del horizonte cosmológico, la expansión supera c. Su luz nunca nos alcanzará. El universo observable tiene un límite aunque el universo real no lo tenga."},
+  ],
+};
+let quizState={tab:'',qi:0,score:0,answered:false};
+function openQuiz(tab){
+  if(!QUIZZES[tab])return;
+  quizState={tab,qi:0,score:0,answered:false};
+  document.getElementById('quizTitle').textContent='Quiz — '+{orbit:'Órbita',pend:'Péndulo',st:'Curvatura',snv:'Supernova',hubble:'Hubble'}[tab];
+  document.getElementById('quiz').classList.add('vis');
+  renderQuiz();
+}
+function closeQuiz(){document.getElementById('quiz').classList.remove('vis');}
+function renderQuiz(){
+  const qs=QUIZZES[quizState.tab];
+  const qi=quizState.qi;
+  const prog=document.getElementById('quizProgress');
+  prog.innerHTML=qs.map((_,i)=>`<div class="qp-dot ${i<qi?'done':i===qi?'active':''}"></div>`).join('');
+  if(qi>=qs.length){renderFinal();return;}
+  const q=qs[qi];
+  document.getElementById('quizBody').innerHTML=`
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-context">${q.ctx}</div>
+    <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" id="qopt${i}" onclick="answerQuiz(${i})">${o}</button>`).join('')}</div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <div class="quiz-nav">
+      <div class="quiz-score">Respuestas correctas: ${quizState.score}/${qi}</div>
+      <button class="quiz-btn" id="qNextBtn" onclick="nextQuiz()" style="display:none">${qi<qs.length-1?'Siguiente →':'Ver resultado'}</button>
+    </div>`;
+}
+function answerQuiz(i){
+  if(quizState.answered)return;
+  quizState.answered=true;
+  const q=QUIZZES[quizState.tab][quizState.qi];
+  const correct=i===q.correct;
+  if(correct)quizState.score++;
+  document.querySelectorAll('.quiz-opt').forEach((el,idx)=>{if(idx===q.correct)el.classList.add('correct');else if(idx===i)el.classList.add('wrong');el.style.cursor='default';});
+  const fb=document.getElementById('qFeedback');
+  fb.className='quiz-feedback vis '+(correct?'qf-correct':'qf-wrong');
+  fb.textContent=(correct?'✓ Correcto. ':'✗ No exactamente. ')+q.feedback;
+  document.getElementById('qNextBtn').style.display='block';
+}
+function nextQuiz(){quizState.qi++;quizState.answered=false;renderQuiz();}
+function renderFinal(){
+  const s=quizState.score,t=QUIZZES[quizState.tab].length;
+  const stars=s>=t?'★★★':s>=t*0.6?'★★☆':'★☆☆';
+  const msg=s>=t?'Dominas este modelo. Listo para enseñárselo a alguien.':s>=t*0.6?'Buen dominio. Revisa el modelo y repite.':'Vuelve al modelo, repasa las fórmulas, e inténtalo de nuevo.';
+  document.getElementById('quizBody').innerHTML=`<div class="quiz-final"><div class="qf-stars">${stars}</div><div class="qf-title">${s}/${t} correctas</div><div class="qf-sub">${msg}</div><button class="quiz-btn" onclick="openQuiz('${quizState.tab}')">Repetir quiz</button>&nbsp;<button class="quiz-btn" onclick="closeQuiz()">Cerrar</button></div>`;
+}
+
+// ===== APP STATE =====
+let activeTab='orbit';
+function enterApp(tab){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app').style.display='block';
+  switchTab(tab);
+}
+function switchTab(tab){
+  activeTab=tab;
+  ['orbit','pend','st','snv','hubble'].forEach(t=>{
+    document.getElementById('panel-'+t).classList.toggle('visible',t===tab);
+    const el=document.getElementById('tab-'+t);
+    el.className='tab'+(t===tab?' a-'+t:'');
+  });
+  cancelAnimationFrame(oAnimId);cancelAnimationFrame(pAnimId);cancelAnimationFrame(stAnimId);cancelAnimationFrame(snvAnimId);cancelAnimationFrame(hAnimId);
+  if(tab==='orbit'){oReset();oLoop();}
+  else if(tab==='pend'){pReset();pLoop();}
+  else if(tab==='st'){stInitCanvas();stReset();stLoop();}
+  else if(tab==='snv'){snvInitCanvas();snvReset();snvLoop();}
+  else if(tab==='hubble'){hInitCanvas();hReset();hLoop();}
+}
+
+// ===== ORBIT =====
+const oCanvas=document.getElementById('orbitCanvas'),oCtx=oCanvas.getContext('2d');
+let oG=5000,oPM=1,oVM=1,oDM=1,oPlanet,oSat,oTrail,oPlaying=true,oShowTrail=true,oOrbitCount=0,oLastAngle=null,oAnimId;
+function oGetState(){const cx=oCanvas.width/2,cy=oCanvas.height/2,r=oCanvas.width*.28*oDM,v=Math.sqrt(oG*oPM/r);return{cx,cy,r,px:cx+r,py:cy,vx:0,vy:-v*oVM};}
+function oReset(){const w=document.getElementById('panel-orbit').querySelector('.canvas-wrap').offsetWidth;oCanvas.width=w;oCanvas.height=w;const s=oGetState();oPlanet={x:s.cx,y:s.cy,r:w*.07};oSat={x:s.px,y:s.py,vx:s.vx,vy:s.vy,r:w*.022};oTrail=[];oOrbitCount=0;oLastAngle=null;document.getElementById('oCount').textContent='Vueltas: 0';oSetSt('stable');}
+function oTogglePlay(){oPlaying=!oPlaying;document.getElementById('oBtnPlay').textContent=oPlaying?'Pausar':'Reanudar';document.getElementById('oBtnPlay').classList.toggle('on',oPlaying);if(oPlaying&&activeTab==='orbit')oLoop();}
+function oToggleTrail(){oShowTrail=!oShowTrail;document.getElementById('oBtnTrail').textContent='Traza: '+(oShowTrail?'ON':'OFF');document.getElementById('oBtnTrail').classList.toggle('on',oShowTrail);if(!oShowTrail)oTrail=[];}
+function oOnVel(v){oVM=parseFloat(v);document.getElementById('oVelLbl').textContent=parseFloat(v).toFixed(2)+'×';oReset();}
+function oOnMass(v){oPM=parseFloat(v);document.getElementById('oMassLbl').textContent=parseFloat(v).toFixed(2)+'×';oReset();}
+function oOnDist(v){oDM=parseFloat(v);document.getElementById('oDistLbl').textContent=parseFloat(v).toFixed(2)+'×';oReset();}
+function oSetSt(t){const el=document.getElementById('oStatus');el.style.color=t==='stable'?'var(--orbit)':t==='escape'?'#f07060':'#f5c842';el.textContent={stable:'● Órbita Estable',escape:'● Escape',crash:'● Colisión'}[t];}
+function oSimulate(){const dt=.4,steps=3;for(let s=0;s<steps;s++){const dx=oPlanet.x-oSat.x,dy=oPlanet.y-oSat.y,d2=dx*dx+dy*dy,d=Math.sqrt(d2),f=oG*oPM/d2;oSat.vx+=f*dx/d*dt;oSat.vy+=f*dy/d*dt;oSat.x+=oSat.vx*dt;oSat.y+=oSat.vy*dt;const a=Math.atan2(oSat.y-oPlanet.y,oSat.x-oPlanet.x);if(oLastAngle!==null){if(oLastAngle<-2.5&&a>2.5)oOrbitCount--;if(oLastAngle>2.5&&a<-2.5)oOrbitCount++;}oLastAngle=a;}document.getElementById('oCount').textContent='Vueltas: '+oOrbitCount;if(oShowTrail){oTrail.push({x:oSat.x,y:oSat.y});if(oTrail.length>500)oTrail.shift();}const dx=oSat.x-oPlanet.x,dy=oSat.y-oPlanet.y,dist=Math.sqrt(dx*dx+dy*dy),vel=Math.sqrt(oSat.vx**2+oSat.vy**2);document.getElementById('oDVel').textContent=vel.toFixed(1)+' u/s';document.getElementById('oDDist').textContent=dist.toFixed(1)+' u';document.getElementById('oDForce').textContent=(oG*oPM/dist**2).toFixed(2);document.getElementById('oDEnergy').textContent=(.5*vel**2-oG*oPM/dist).toFixed(1);const mx=oCanvas.width*.95,mn=oPlanet.r+oSat.r;if(dist>mx)oSetSt('escape');else if(dist<mn)oSetSt('crash');else oSetSt('stable');return{dist,mx,mn};}
+function oDraw(){const W=oCanvas.width,H=oCanvas.height;oCtx.clearRect(0,0,W,H);const bg=oCtx.createRadialGradient(oPlanet.x,oPlanet.y,0,oPlanet.x,oPlanet.y,W*.5);bg.addColorStop(0,'rgba(20,50,100,.07)');bg.addColorStop(1,'transparent');oCtx.fillStyle=bg;oCtx.fillRect(0,0,W,H);oCtx.beginPath();oCtx.arc(oPlanet.x,oPlanet.y,W*.28*oDM,0,Math.PI*2);oCtx.strokeStyle='rgba(127,200,248,.07)';oCtx.lineWidth=1;oCtx.setLineDash([4,8]);oCtx.stroke();oCtx.setLineDash([]);if(oShowTrail&&oTrail.length>1){for(let i=1;i<oTrail.length;i++){oCtx.beginPath();oCtx.moveTo(oTrail[i-1].x,oTrail[i-1].y);oCtx.lineTo(oTrail[i].x,oTrail[i].y);oCtx.strokeStyle=`rgba(127,200,248,${(i/oTrail.length)*.6})`;oCtx.lineWidth=1.5;oCtx.stroke();}}const dx=oPlanet.x-oSat.x,dy=oPlanet.y-oSat.y,dist=Math.sqrt(dx*dx+dy*dy),f=Math.min(oG*oPM/dist**2,5),al=Math.min(f*8,dist*.4),nx=dx/dist,ny=dy/dist;oCtx.beginPath();oCtx.moveTo(oSat.x,oSat.y);oCtx.lineTo(oSat.x+nx*al,oSat.y+ny*al);oCtx.strokeStyle='rgba(240,160,80,.55)';oCtx.lineWidth=1.5;oCtx.stroke();const ax=oSat.x+nx*al,ay=oSat.y+ny*al,px=-ny,py=nx;oCtx.beginPath();oCtx.moveTo(ax,ay);oCtx.lineTo(ax-nx*6+px*4,ay-ny*6+py*4);oCtx.lineTo(ax-nx*6-px*4,ay-ny*6-py*4);oCtx.closePath();oCtx.fillStyle='rgba(240,160,80,.7)';oCtx.fill();const vm=Math.sqrt(oSat.vx**2+oSat.vy**2);oCtx.beginPath();oCtx.moveTo(oSat.x,oSat.y);oCtx.lineTo(oSat.x+oSat.vx/vm*16,oSat.y+oSat.vy/vm*16);oCtx.strokeStyle='rgba(126,247,160,.5)';oCtx.lineWidth=1.5;oCtx.stroke();const pg=oCtx.createRadialGradient(oPlanet.x,oPlanet.y,0,oPlanet.x,oPlanet.y,oPlanet.r*2.5);pg.addColorStop(0,'rgba(232,201,122,.22)');pg.addColorStop(1,'transparent');oCtx.fillStyle=pg;oCtx.beginPath();oCtx.arc(oPlanet.x,oPlanet.y,oPlanet.r*2.5,0,Math.PI*2);oCtx.fill();const plg=oCtx.createRadialGradient(oPlanet.x-oPlanet.r*.3,oPlanet.y-oPlanet.r*.3,oPlanet.r*.1,oPlanet.x,oPlanet.y,oPlanet.r);plg.addColorStop(0,'#f0d890');plg.addColorStop(.6,'#e8c97a');plg.addColorStop(1,'#8a6a20');oCtx.beginPath();oCtx.arc(oPlanet.x,oPlanet.y,oPlanet.r,0,Math.PI*2);oCtx.fillStyle=plg;oCtx.fill();oCtx.beginPath();oCtx.ellipse(oPlanet.x,oPlanet.y,oPlanet.r*1.6,oPlanet.r*.35,-.2,0,Math.PI*2);oCtx.strokeStyle='rgba(232,201,122,.28)';oCtx.lineWidth=oPlanet.r*.18;oCtx.stroke();const sg=oCtx.createRadialGradient(oSat.x,oSat.y,0,oSat.x,oSat.y,oSat.r*3);sg.addColorStop(0,'rgba(127,200,248,.38)');sg.addColorStop(1,'transparent');oCtx.fillStyle=sg;oCtx.beginPath();oCtx.arc(oSat.x,oSat.y,oSat.r*3,0,Math.PI*2);oCtx.fill();const satg=oCtx.createRadialGradient(oSat.x-oSat.r*.3,oSat.y-oSat.r*.3,oSat.r*.1,oSat.x,oSat.y,oSat.r);satg.addColorStop(0,'#d0eeff');satg.addColorStop(.5,'#7fc8f8');satg.addColorStop(1,'#1a4a80');oCtx.beginPath();oCtx.arc(oSat.x,oSat.y,oSat.r,0,Math.PI*2);oCtx.fillStyle=satg;oCtx.fill();}
+function oLoop(){if(!oPlaying||activeTab!=='orbit')return;const{dist,mx,mn}=oSimulate();oDraw();if(dist<mx&&dist>mn)oAnimId=requestAnimationFrame(oLoop);}
+
+// ===== PENDULUM =====
+const pCanvas=document.getElementById('pendCanvas'),pCtx=pCanvas.getContext('2d');
+const pG=9.8;let pPlaying=true,pFric=true,pAnimId,pLM=1,pMassM=1,pInitAng=45,pTheta,pOmega,pPivX,pPivY,pTrail=[],pLastAng=null,pLastPerT=0,pCurT=0;
+function pL(){return pCanvas.width*.32*pLM;}
+function pReset(){const w=document.getElementById('panel-pend').querySelector('.canvas-wrap').offsetWidth;pCanvas.width=w;pCanvas.height=w;pPivX=w/2;pPivY=w*.15;pTheta=pInitAng*Math.PI/180;pOmega=0;pTrail=[];pCurT=0;pLastAng=null;pLastPerT=0;document.getElementById('pPeriod').textContent='T = —';}
+function pTogglePlay(){pPlaying=!pPlaying;document.getElementById('pBtnPlay').textContent=pPlaying?'Pausar':'Reanudar';document.getElementById('pBtnPlay').classList.toggle('on',pPlaying);if(pPlaying&&activeTab==='pend')pLoop();}
+function pToggleFric(){pFric=!pFric;document.getElementById('pBtnFric').textContent='Fricción: '+(pFric?'ON':'OFF');document.getElementById('pBtnFric').classList.toggle('on',pFric);}
+function pOnAngle(v){pInitAng=parseFloat(v);document.getElementById('pAngLbl').textContent=parseFloat(v).toFixed(0)+'°';pReset();}
+function pOnLen(v){pLM=parseFloat(v);document.getElementById('pLenLbl').textContent=parseFloat(v).toFixed(2)+'×';pReset();}
+function pOnMass(v){pMassM=parseFloat(v);document.getElementById('pMassLbl').textContent=parseFloat(v).toFixed(1)+'×';pReset();}
+function pSimulate(){const dt=.016,steps=4,fc=pFric?.008:0;for(let s=0;s<steps;s++){const a=-(pG/pLM)*Math.sin(pTheta)-fc*pOmega;pOmega+=a*dt;pTheta+=pOmega*dt;pCurT+=dt;}if(pLastAng!==null&&pLastAng*pTheta<0&&pOmega<0){const T=(pCurT-pLastPerT)*2;document.getElementById('pPeriod').textContent='T = '+T.toFixed(2)+'s';pLastPerT=pCurT;}if(pTheta>0&&pOmega<0&&(pLastAng===null||pLastAng<0)){pLastAng=pTheta;pLastPerT=pCurT;}const bx=pPivX+Math.sin(pTheta)*pL(),by=pPivY+Math.cos(pTheta)*pL();pTrail.push({x:bx,y:by});if(pTrail.length>300)pTrail.shift();const hp=pLM*(1-Math.cos(pTheta)),Ep=pMassM*pG*hp,v2=(pOmega*pLM)**2,Ek=.5*pMassM*v2,Em=pMassM*pG*pLM*(1-Math.cos(pInitAng*Math.PI/180));document.getElementById('epBar').style.width=(Em>0?Math.min(Ep/Em*100,100):0).toFixed(1)+'%';document.getElementById('ekBar').style.width=(Em>0?Math.min(Ek/Em*100,100):0).toFixed(1)+'%';document.getElementById('totalE').textContent=(Ep+Ek).toFixed(3)+' J';document.getElementById('pDAngle').textContent=(pTheta*180/Math.PI).toFixed(1)+'°';document.getElementById('pDVel').textContent=Math.abs(pOmega*pLM).toFixed(3)+' m/s';document.getElementById('pDEp').textContent=Ep.toFixed(3)+' J';document.getElementById('pDEk').textContent=Ek.toFixed(3)+' J';}
+function pDraw(){const W=pCanvas.width;pCtx.clearRect(0,0,W,W);const bx=pPivX+Math.sin(pTheta)*pL(),by=pPivY+Math.cos(pTheta)*pL();pCtx.beginPath();pCtx.moveTo(pPivX,pPivY);pCtx.lineTo(pPivX,pPivY+pL()+20);pCtx.strokeStyle='rgba(168,224,99,.1)';pCtx.lineWidth=1;pCtx.setLineDash([4,8]);pCtx.stroke();pCtx.setLineDash([]);pCtx.beginPath();pCtx.arc(pPivX,pPivY,pL(),-Math.PI/2-Math.abs(pInitAng*Math.PI/180),-Math.PI/2+Math.abs(pInitAng*Math.PI/180));pCtx.strokeStyle='rgba(168,224,99,.07)';pCtx.lineWidth=1;pCtx.stroke();if(pTrail.length>1){for(let i=1;i<pTrail.length;i++){pCtx.beginPath();pCtx.moveTo(pTrail[i-1].x,pTrail[i-1].y);pCtx.lineTo(pTrail[i].x,pTrail[i].y);pCtx.strokeStyle=`rgba(168,224,99,${(i/pTrail.length)*.5})`;pCtx.lineWidth=1.5;pCtx.stroke();}}const bY=pPivY+pL();if(by<bY-4){pCtx.beginPath();pCtx.moveTo(bx+24,by);pCtx.lineTo(bx+24,bY);pCtx.strokeStyle='rgba(245,200,66,.38)';pCtx.lineWidth=1;pCtx.setLineDash([3,5]);pCtx.stroke();pCtx.setLineDash([]);pCtx.font=`${W*.022}px Crimson Pro`;pCtx.fillStyle='rgba(245,200,66,.6)';pCtx.fillText('h',bx+28,(by+bY)/2+4);}const gl=W*.068;pCtx.beginPath();pCtx.moveTo(bx,by);pCtx.lineTo(bx,by+gl);pCtx.strokeStyle='rgba(240,112,96,.58)';pCtx.lineWidth=2;pCtx.stroke();pCtx.beginPath();pCtx.moveTo(bx,by+gl);pCtx.lineTo(bx-5,by+gl-8);pCtx.lineTo(bx+5,by+gl-8);pCtx.closePath();pCtx.fillStyle='rgba(240,112,96,.7)';pCtx.fill();const vm=Math.abs(pOmega)*W*.033,vd=pOmega>0?1:-1,tx=Math.cos(pTheta)*vd,ty=-Math.sin(pTheta)*vd;pCtx.beginPath();pCtx.moveTo(bx,by);pCtx.lineTo(bx+tx*vm,by+ty*vm);pCtx.strokeStyle='rgba(96,192,240,.62)';pCtx.lineWidth=2;pCtx.stroke();const bR=W*.044*Math.cbrt(pMassM);pCtx.beginPath();pCtx.moveTo(pPivX,pPivY);pCtx.lineTo(bx,by);pCtx.strokeStyle='rgba(200,220,180,.68)';pCtx.lineWidth=1.5;pCtx.stroke();pCtx.beginPath();pCtx.arc(pPivX,pPivY,W*.012,0,Math.PI*2);pCtx.fillStyle='#888';pCtx.fill();const bg2=pCtx.createRadialGradient(bx,by,0,bx,by,bR*2.5);bg2.addColorStop(0,`rgba(168,224,99,${.13+Math.abs(pOmega)*.04})`);bg2.addColorStop(1,'transparent');pCtx.fillStyle=bg2;pCtx.beginPath();pCtx.arc(bx,by,bR*2.5,0,Math.PI*2);pCtx.fill();const bG=pCtx.createRadialGradient(bx-bR*.3,by-bR*.3,bR*.1,bx,by,bR);bG.addColorStop(0,'#e8ffcc');bG.addColorStop(.5,'#a8e063');bG.addColorStop(1,'#2a4010');pCtx.beginPath();pCtx.arc(bx,by,bR,0,Math.PI*2);pCtx.fillStyle=bG;pCtx.fill();}
+function pLoop(){if(!pPlaying||activeTab!=='pend')return;pSimulate();pDraw();pAnimId=requestAnimationFrame(pLoop);}
+
+// ===== SPACETIME =====
+const stCanvas=document.getElementById('stCanvas'),stCtx=stCanvas.getContext('2d');
+const ST_OBJ={rg:{G:3000,bR:.13,color:'#ff7040',gC:'rgba(255,112,64,.28)',sF:0,gD:.35,tS:.4},sn:{G:7000,bR:.04,color:'#ffe060',gC:'rgba(255,220,80,.32)',sF:.4,gD:.65,tS:1.8},bh:{G:12000,bR:0,color:'#a060ff',gC:'rgba(160,96,255,.38)',sF:1,gD:1,tS:4}};
+let stCur='rg',stPlaying=true,stAnimId,stVM=1,stAD=90,stParticle=null,stTrail=[],stSpag=false;
+function stW(){return stCanvas.width;}function stCX(){return stCanvas.width/2;}function stCY(){return stCanvas.height/2;}
+function stInitCanvas(){const wrap=document.getElementById('panel-st').querySelector('.canvas-wrap');if(!wrap)return;stCanvas.width=wrap.offsetWidth;stCanvas.height=wrap.offsetWidth;}
+function stSel(k){stCur=k;['rg','sn','bh'].forEach(t=>{document.getElementById('stbtn-'+t).classList.toggle('sa',t===k);document.getElementById('stinfo-'+t).classList.toggle('vis',t===k);});stReset();}
+function stOnVel(v){stVM=parseFloat(v);document.getElementById('stVelLbl').textContent=parseFloat(v).toFixed(2)+'×';}
+function stOnAngle(v){stAD=parseFloat(v);document.getElementById('stAngLbl').textContent=parseFloat(v).toFixed(0)+'°';}
+function stLaunch(){const o=ST_OBJ[stCur],r=stW()*.42,a=stAD*Math.PI/180,sx=stCX()+r*Math.cos(a),sy=stCY()+r*Math.sin(a),cv=Math.sqrt(o.G/r);stParticle={x:sx,y:sy,vx:-Math.sin(a)*cv*stVM,vy:Math.cos(a)*cv*stVM,r:stW()*.015,alive:true};stTrail=[];stSpag=false;document.getElementById('stSpagOverlay').classList.remove('vis');stSetSt('● En trayectoria','#a060ff');}
+function stReset(){stParticle=null;stTrail=[];stSpag=false;document.getElementById('stSpagOverlay').classList.remove('vis');document.getElementById('stSpagBar').style.width='0%';document.getElementById('stSpagPct').textContent='0%';document.getElementById('stSpagSt').textContent='—';stSetSt('● En reposo','#a060ff');document.getElementById('stDRs').textContent=ST_OBJ[stCur].sF>0?'Activo':'N/A';document.getElementById('stSchwarz').textContent=ST_OBJ[stCur].sF>0?'Horizonte activo':'Sin horizonte';}
+function stTogglePlay(){stPlaying=!stPlaying;document.getElementById('stBtnPlay').textContent=stPlaying?'Pausar':'Reanudar';document.getElementById('stBtnPlay').classList.toggle('on',stPlaying);if(stPlaying&&activeTab==='st')stLoop();}
+function stSetSt(t,c){const el=document.getElementById('stStatus');el.textContent=t;el.style.color=c||'#a060ff';}
+function stSimulate(){if(!stParticle||!stParticle.alive)return;const o=ST_OBJ[stCur],cx=stCX(),cy=stCY(),bR=Math.max(stW()*o.bR,stW()*o.sF*.08),dt=.5,steps=4;for(let s=0;s<steps;s++){const dx=cx-stParticle.x,dy=cy-stParticle.y,d2=dx*dx+dy*dy,d=Math.sqrt(d2),f=o.G/d2;stParticle.vx+=f*dx/d*dt;stParticle.vy+=f*dy/d*dt;stParticle.x+=stParticle.vx*dt;stParticle.y+=stParticle.vy*dt;}stTrail.push({x:stParticle.x,y:stParticle.y});if(stTrail.length>400)stTrail.shift();const dx=cx-stParticle.x,dy=cy-stParticle.y,dist=Math.sqrt(dx*dx+dy*dy),vel=Math.sqrt(stParticle.vx**2+stParticle.vy**2),tide=Math.min(o.tS*o.G*.04/(dist**3/stW()**2),100);document.getElementById('stDDist').textContent=dist.toFixed(0)+'px';document.getElementById('stDVel').textContent=vel.toFixed(1)+' u/s';document.getElementById('stDForce').textContent=(o.G/dist**2).toFixed(2);document.getElementById('stSpagBar').style.width=Math.min(tide,100).toFixed(1)+'%';document.getElementById('stSpagPct').textContent=Math.min(tide,100).toFixed(0)+'%';const ss=document.getElementById('stSpagSt');if(tide<20){ss.style.color='';ss.textContent='— Objeto intacto';}else if(tide<50){ss.style.color='#f5c842';ss.textContent='⚠ Deformación creciente';}else if(tide<80){ss.style.color='#ff8040';ss.textContent='⚠⚠ Estiramiento severo';}else{ss.style.color='#ff4060';ss.textContent='☠ Espaguetización';}if(tide>=95&&!stSpag){stSpag=true;document.getElementById('stSpagOverlay').classList.add('vis');setTimeout(()=>document.getElementById('stSpagOverlay').classList.remove('vis'),2000);}const mx=stW()*.85,mn=bR+stParticle.r;if(dist>mx){stSetSt('● Escapó','#a8e063');stParticle.alive=false;}else if(dist<mn){stSetSt(stCur==='bh'?'● Cruzó el horizonte':'● Impacto','#ff4060');stParticle.alive=false;}else stSetSt('● En trayectoria','#a060ff');}
+function stDrawGrid(){const o=ST_OBJ[stCur],d=o.gD,cx=stCX(),cy=stCY(),S=stW();stCtx.save();for(let i=0;i<=14;i++){const t=i/14,bx=t*S,by=t*S;stCtx.beginPath();let f=true;for(let j=0;j<=60;j++){const s=j/60,y=s*S,ddx=bx-cx,ddy=y-cy,dd=Math.sqrt(ddx*ddx+ddy*ddy),p=d*8000/(dd*dd+800),px=bx-ddx/(dd+.001)*p,py=y-ddy/(dd+.001)*p;if(f){stCtx.moveTo(px,py);f=false;}else stCtx.lineTo(px,py);}stCtx.strokeStyle=`rgba(100,120,255,${.07+d*.08})`;stCtx.lineWidth=.7;stCtx.stroke();stCtx.beginPath();f=true;for(let j=0;j<=60;j++){const s=j/60,x=s*S,ddx=x-cx,ddy=by-cy,dd=Math.sqrt(ddx*ddx+ddy*ddy),p=d*8000/(dd*dd+800),px=x-ddx/(dd+.001)*p,py=by-ddy/(dd+.001)*p;if(f){stCtx.moveTo(px,py);f=false;}else stCtx.lineTo(px,py);}stCtx.stroke();}stCtx.restore();}
+function stDrawBody(){const o=ST_OBJ[stCur],cx=stCX(),cy=stCY(),bR=stW()*o.bR,sR=stW()*o.sF*.08;if(stCur==='bh'){for(let r=4;r>=1;r--){const ri=sR*(1.5+r*.4),ro=sR*(2.2+r*.5),a=.05+r*.04,c=['rgba(255,100,40,','rgba(255,160,40,','rgba(255,200,80,','rgba(200,150,255,'],g=stCtx.createRadialGradient(cx,cy,ri,cx,cy,ro);g.addColorStop(0,c[r-1]+a+')');g.addColorStop(1,'transparent');stCtx.fillStyle=g;stCtx.beginPath();stCtx.ellipse(cx,cy,ro,ro*.3,0,0,Math.PI*2);stCtx.fill();}stCtx.beginPath();stCtx.arc(cx,cy,sR,0,Math.PI*2);stCtx.strokeStyle='rgba(160,96,255,.5)';stCtx.lineWidth=1.5;stCtx.setLineDash([4,6]);stCtx.stroke();stCtx.setLineDash([]);const eg=stCtx.createRadialGradient(cx,cy,0,cx,cy,sR*2.2);eg.addColorStop(0,'rgba(160,96,255,.32)');eg.addColorStop(1,'transparent');stCtx.fillStyle=eg;stCtx.beginPath();stCtx.arc(cx,cy,sR*2.2,0,Math.PI*2);stCtx.fill();stCtx.beginPath();stCtx.arc(cx,cy,sR,0,Math.PI*2);stCtx.fillStyle='#000';stCtx.fill();}else{const glow=stCtx.createRadialGradient(cx,cy,0,cx,cy,bR*3);glow.addColorStop(0,o.gC);glow.addColorStop(1,'transparent');stCtx.fillStyle=glow;stCtx.beginPath();stCtx.arc(cx,cy,bR*3,0,Math.PI*2);stCtx.fill();const bg=stCtx.createRadialGradient(cx-bR*.3,cy-bR*.3,bR*.05,cx,cy,bR);if(stCur==='rg'){bg.addColorStop(0,'#fff0c0');bg.addColorStop(.3,'#ff9050');bg.addColorStop(.7,'#cc4020');bg.addColorStop(1,'#601000');}else{bg.addColorStop(0,'#fff');bg.addColorStop(.3,'#ffffc0');bg.addColorStop(.6,'#ffe060');bg.addColorStop(1,'#806020');}stCtx.beginPath();stCtx.arc(cx,cy,bR,0,Math.PI*2);stCtx.fillStyle=bg;stCtx.fill();}}
+function stDrawParticle(){if(!stParticle)return;if(stTrail.length>1){for(let i=1;i<stTrail.length;i++){stCtx.beginPath();stCtx.moveTo(stTrail[i-1].x,stTrail[i-1].y);stCtx.lineTo(stTrail[i].x,stTrail[i].y);stCtx.strokeStyle=`rgba(200,180,255,${(i/stTrail.length)*.5})`;stCtx.lineWidth=1.2;stCtx.stroke();}}if(!stParticle.alive)return;const t=parseFloat(document.getElementById('stSpagPct').textContent)||0,cx=stCX(),cy=stCY(),a=Math.atan2(cy-stParticle.y,cx-stParticle.x),sx=1+(t/100)*2.5,sy=1/sx;stCtx.save();stCtx.translate(stParticle.x,stParticle.y);stCtx.rotate(a);stCtx.scale(sx,sy);const pg=stCtx.createRadialGradient(0,0,0,0,0,stParticle.r*3);pg.addColorStop(0,'rgba(200,180,255,.38)');pg.addColorStop(1,'transparent');stCtx.fillStyle=pg;stCtx.beginPath();stCtx.arc(0,0,stParticle.r*3,0,Math.PI*2);stCtx.fill();const bg=stCtx.createRadialGradient(-stParticle.r*.25,-stParticle.r*.25,0,0,0,stParticle.r);bg.addColorStop(0,'#fff');bg.addColorStop(.4,'#d0c0ff');bg.addColorStop(1,'#6030a0');stCtx.beginPath();stCtx.arc(0,0,stParticle.r,0,Math.PI*2);stCtx.fillStyle=bg;stCtx.fill();stCtx.restore();}
+function stDraw(){stCtx.clearRect(0,0,stW(),stW());stDrawGrid();stDrawBody();stDrawParticle();}
+function stLoop(){if(!stPlaying||activeTab!=='st')return;stSimulate();stDraw();stAnimId=requestAnimationFrame(stLoop);}
+
+// ===== SUPERNOVA =====
+const snvCanvas=document.getElementById('snvCanvas'),snvCtx=snvCanvas.getContext('2d');
+const SNV_PHASES={equilibrium:{label:'Equilibrio Hidrostático',color:'#ffb060'},burning:{label:'Fusión Nuclear Activa',color:'#ff8040'},iron:{label:'Acumulación de Hierro',color:'#a0b0c0'},collapse:{label:'¡COLAPSO DEL NÚCLEO!',color:'#ff4060'},bounce:{label:'Rebote — Onda de Choque',color:'#ffe060'},explosion:{label:'SUPERNOVA',color:'#ffffff'},remnant:{label:'Remanente Final',color:'#a060ff'}};
+const SNV_FUELS=[{name:'Hidrógeno',c:'rgba(120,180,255,'},{name:'Helio',c:'rgba(180,255,180,'},{name:'Carbono',c:'rgba(255,220,120,'},{name:'Oxígeno',c:'rgba(255,160,80,'},{name:'Silicio',c:'rgba(255,100,60,'},{name:'Hierro',c:'rgba(160,170,180,'}];
+const SNV_COLS=['#3060ff','#40c040','#ffa020','#ff6020','#ff3010','#8090a0'];
+const SNV_PHASE_ORDER=['equilibrium','burning','iron','collapse','bounce','explosion','remnant'];
+let snvPhase='equilibrium',snvPlaying=true,snvAnimId,snvMM=1,snvSM=1,snvTime=0,snvPhaseT=0,snvFuelI=0,snvFuelP=0,snvCoreR=0,snvStarR=0,snvCollP=0,snvShockR=0,snvParticles=[],snvPulse=0,snvCorePres=1,snvGrav=1,snvIron=0;
+function snvW(){return snvCanvas.width;}function snvCX(){return snvCanvas.width/2;}function snvCY(){return snvCanvas.height/2;}
+function snvInitCanvas(){const w=document.getElementById('panel-snv').querySelector('.canvas-wrap');if(!w)return;snvCanvas.width=w.offsetWidth;snvCanvas.height=w.offsetWidth;snvStarR=snvW()*.30;snvCoreR=snvW()*.08;}
+function snvReset(){snvPhase='equilibrium';snvTime=0;snvPhaseT=0;snvFuelI=0;snvFuelP=0;snvCollP=0;snvShockR=0;snvParticles=[];snvPulse=0;snvCorePres=1;snvGrav=1;snvIron=0;snvStarR=snvW()*.30;snvCoreR=snvW()*.08;document.getElementById('snvSupOverlay').classList.remove('vis');snvBuildPhaseBar();snvUpdateUI();}
+function snvBuildPhaseBar(){document.getElementById('snvPhasebar').innerHTML=SNV_PHASE_ORDER.map(p=>`<div class="phase-step"><div class="phase-dot" id="spd-${p}" style="background:${SNV_PHASES[p].color};color:${SNV_PHASES[p].color}"></div><span id="spn-${p}" style="color:var(--dim)">${SNV_PHASES[p].label}</span></div>`).join('');}
+function snvTogglePlay(){snvPlaying=!snvPlaying;document.getElementById('snvBtnPlay').textContent=snvPlaying?'Pausar':'Reanudar';document.getElementById('snvBtnPlay').classList.toggle('on',snvPlaying);if(snvPlaying&&activeTab==='snv')snvLoop();}
+function snvOnMass(v){snvMM=parseFloat(v);document.getElementById('snvMassLbl').textContent=parseFloat(v).toFixed(1)+'×';}
+function snvOnSpeed(v){snvSM=parseFloat(v);document.getElementById('snvSpeedLbl').textContent=parseFloat(v).toFixed(1)+'×';}
+function snvTriggerCollapse(){if(['equilibrium','burning','iron'].includes(snvPhase)){snvPhase='collapse';snvPhaseT=0;snvCollP=0;}}
+function snvUpdateUI(){const p=SNV_PHASES[snvPhase];document.getElementById('snvStatus').textContent='● '+p.label;document.getElementById('snvStatus').style.color=p.color;document.getElementById('snvFuelPill').textContent=SNV_FUELS[Math.min(snvFuelI,5)].name;document.getElementById('snvDPress').textContent=(snvCorePres*100).toFixed(0)+'%';document.getElementById('snvDGrav').textContent=(snvGrav*100).toFixed(0)+'%';document.getElementById('snvDFuel').textContent=SNV_FUELS[Math.min(snvFuelI,5)].name;document.getElementById('snvDIron').textContent=(snvIron*100).toFixed(0)+'%';document.getElementById('snvDRemnant').textContent=snvMM>1.6?'Agujero Negro':'Estrella de Neutrones';document.getElementById('snvDRemnant').style.color=snvMM>1.6?'#a060ff':'#ffe060';document.getElementById('snvPressBar').style.width=Math.max(0,Math.min(snvCorePres*100,100)).toFixed(0)+'%';document.getElementById('snvGravBar').style.width=Math.min(snvGrav/6*100,100).toFixed(0)+'%';const ci=SNV_PHASE_ORDER.indexOf(snvPhase);SNV_PHASE_ORDER.forEach((ph,i)=>{const dot=document.getElementById('spd-'+ph),nm=document.getElementById('spn-'+ph);if(!dot||!nm)return;if(i<ci){dot.style.opacity='.45';nm.style.color='var(--dim)';nm.style.fontWeight='';}else if(i===ci){dot.style.opacity='1';dot.style.boxShadow='0 0 10px currentColor';nm.style.color=SNV_PHASES[ph].color;nm.style.fontWeight='600';}else{dot.style.opacity='.18';dot.style.boxShadow='none';nm.style.color='var(--dim)';nm.style.fontWeight='';}});}
+function snvSimulate(){const dt=.016*snvSM;snvTime+=dt;snvPhaseT+=dt;snvPulse+=dt*2;if(snvPhase==='equilibrium'){snvCorePres=1+Math.sin(snvPulse)*.05;snvGrav=1;if(snvPhaseT>3){snvPhase='burning';snvPhaseT=0;}}else if(snvPhase==='burning'){snvFuelP+=dt/(SNV_FUELS[snvFuelI]?3:3);if(snvFuelP>=1){snvFuelP=0;snvFuelI++;if(snvFuelI>=SNV_FUELS.length-1){snvPhase='iron';snvPhaseT=0;snvFuelI=SNV_FUELS.length-1;}}snvCoreR=snvW()*(.08+snvFuelI*.005);snvCorePres=1+Math.sin(snvPulse*1.5)*.08;snvGrav=1+snvFuelI*.05;}else if(snvPhase==='iron'){snvIron=Math.min(snvIron+dt*.15,1);snvCorePres=Math.max(1-snvIron*.7,.3);snvGrav=1+snvFuelI*.05;if(snvIron>=.95){snvPhase='collapse';snvPhaseT=0;snvCollP=0;}}else if(snvPhase==='collapse'){snvCollP=Math.min(snvCollP+dt*2.5,1);snvCoreR=snvW()*(.12-.10*snvCollP);snvStarR=snvW()*(.30-.05*snvCollP);snvCorePres=Math.max(.3-snvCollP*.3,0);snvGrav=1+snvCollP*5;if(snvCollP>=1){snvPhase='bounce';snvPhaseT=0;snvShockR=snvCoreR*1.2;}}else if(snvPhase==='bounce'){snvCoreR=snvW()*(.02+.01*(snvMM>1.6?.5:1));snvShockR+=dt*snvW()*.8;snvCorePres=.8;snvGrav=2;if(snvShockR>snvW()*.35){snvPhase='explosion';snvPhaseT=0;snvSpawnExplosion();document.getElementById('snvSupOverlay').classList.add('vis');setTimeout(()=>document.getElementById('snvSupOverlay').classList.remove('vis'),2000);}}else if(snvPhase==='explosion'){snvShockR+=dt*snvW()*1.2;snvStarR=Math.max(snvStarR-dt*snvW()*.3,0);snvParticles=snvParticles.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*.4;p.r+=dt*snvW()*.02;return p.life>0;});if(snvPhaseT>4){snvPhase='remnant';snvPhaseT=0;snvStarR=0;}}else if(snvPhase==='remnant'){snvCoreR=snvW()*(snvMM>1.6?.04:.025);snvCorePres=snvMM>1.6?0:.6;snvGrav=snvMM>1.6?5:2;snvShockR+=dt*snvW()*.2;snvParticles=snvParticles.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*.15;p.r+=dt*snvW()*.005;return p.life>0;});}snvUpdateUI();}
+function snvSpawnExplosion(){const cx=snvCX(),cy=snvCY();for(let i=0;i<120;i++){const a=Math.random()*Math.PI*2,sp=snvW()*(.2+Math.random()*.5),l=Math.floor(Math.random()*SNV_COLS.length);snvParticles.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:snvW()*(.008+Math.random()*.015),life:1,color:SNV_COLS[l]});}}
+function snvDraw(){const W=snvW(),cx=snvCX(),cy=snvCY();snvCtx.clearRect(0,0,W,W);if(['explosion','remnant'].includes(snvPhase)){snvCtx.save();for(const p of snvParticles){if(p.life<=0)continue;snvCtx.globalAlpha=p.life*.8;snvCtx.beginPath();snvCtx.arc(p.x,p.y,p.r,0,Math.PI*2);snvCtx.fillStyle=p.color;snvCtx.fill();}snvCtx.globalAlpha=1;snvCtx.restore();}if(snvStarR>2){const pulse=(['equilibrium','burning'].includes(snvPhase))?Math.sin(snvPulse)*.02:0,r=snvStarR*(1+pulse);const co=snvCtx.createRadialGradient(cx,cy,r*.7,cx,cy,r*2);const gc=snvPhase==='iron'?'rgba(160,170,190,':snvPhase==='collapse'?'rgba(255,60,20,':'rgba(255,140,40,';co.addColorStop(0,gc+'.12)');co.addColorStop(1,'transparent');snvCtx.fillStyle=co;snvCtx.beginPath();snvCtx.arc(cx,cy,r*2,0,Math.PI*2);snvCtx.fill();for(let i=SNV_FUELS.length-1;i>=0;i--){if(i>snvFuelI)continue;const lr=r*(.3+i*(.7/SNV_FUELS.length)),a=i===snvFuelI?.6:.3,g=snvCtx.createRadialGradient(cx,cy,0,cx,cy,lr);g.addColorStop(0,SNV_FUELS[i].c+(a+.2)+')');g.addColorStop(.6,SNV_FUELS[i].c+a+')');g.addColorStop(1,SNV_FUELS[i].c+'0)');snvCtx.fillStyle=g;snvCtx.beginPath();snvCtx.arc(cx,cy,lr,0,Math.PI*2);snvCtx.fill();}const sf=snvCtx.createRadialGradient(cx-r*.2,cy-r*.2,r*.1,cx,cy,r);if(snvPhase==='iron'){sf.addColorStop(0,'#e0e8f0');sf.addColorStop(.5,'#8090a0');sf.addColorStop(1,'#304050');}else if(snvPhase==='collapse'){sf.addColorStop(0,'#fff0c0');sf.addColorStop(.5,'#ff4020');sf.addColorStop(1,'#200800');}else{sf.addColorStop(0,'#fff5d0');sf.addColorStop(.4,'#ffb050');sf.addColorStop(.7,'#ff6020');sf.addColorStop(1,'#300800');}snvCtx.fillStyle=sf;snvCtx.beginPath();snvCtx.arc(cx,cy,r,0,Math.PI*2);snvCtx.fill();}if(snvCoreR>1){const cr=snvCoreR;const cg=snvCtx.createRadialGradient(cx,cy,0,cx,cy,cr*3);const cgc=snvPhase==='remnant'&&snvMM>1.6?'rgba(160,96,255,':['iron','collapse'].includes(snvPhase)?'rgba(160,180,200,':'rgba(255,200,80,';cg.addColorStop(0,cgc+'.5)');cg.addColorStop(.4,cgc+'.2)');cg.addColorStop(1,'transparent');snvCtx.fillStyle=cg;snvCtx.beginPath();snvCtx.arc(cx,cy,cr*3,0,Math.PI*2);snvCtx.fill();if(snvPhase==='remnant'&&snvMM>1.6){snvCtx.beginPath();snvCtx.arc(cx,cy,cr,0,Math.PI*2);snvCtx.fillStyle='#000';snvCtx.fill();snvCtx.beginPath();snvCtx.arc(cx,cy,cr*1.5,0,Math.PI*2);snvCtx.strokeStyle='rgba(160,96,255,.5)';snvCtx.lineWidth=1.5;snvCtx.setLineDash([3,5]);snvCtx.stroke();snvCtx.setLineDash([]);}else{const cG=snvCtx.createRadialGradient(cx-cr*.25,cy-cr*.25,cr*.05,cx,cy,cr);if(['iron','collapse'].includes(snvPhase)){cG.addColorStop(0,'#e0e8f8');cG.addColorStop(.5,'#8090a8');cG.addColorStop(1,'#202830');}else{cG.addColorStop(0,'#ffffc0');cG.addColorStop(.4,'#ffcc40');cG.addColorStop(.7,'#ff8020');cG.addColorStop(1,'#300000');}snvCtx.fillStyle=cG;snvCtx.beginPath();snvCtx.arc(cx,cy,cr,0,Math.PI*2);snvCtx.fill();}if(snvPhase==='collapse'&&snvCollP>.8){const fl=(snvCollP-.8)/.2,fg=snvCtx.createRadialGradient(cx,cy,0,cx,cy,W*.5);fg.addColorStop(0,`rgba(255,255,240,${fl*.6})`);fg.addColorStop(.3,`rgba(255,200,100,${fl*.3})`);fg.addColorStop(1,'transparent');snvCtx.fillStyle=fg;snvCtx.fillRect(0,0,W,W);}}if(snvShockR>0){const a=Math.max(0,1-snvShockR/(W*.8));snvCtx.beginPath();snvCtx.arc(cx,cy,snvShockR,0,Math.PI*2);snvCtx.strokeStyle=`rgba(255,220,100,${a*.8})`;snvCtx.lineWidth=3;snvCtx.stroke();}if(!['explosion','remnant'].includes(snvPhase)&&snvStarR>0){const r=snvStarR,al=Math.min(snvCorePres,.7),gl=W*.06*Math.min(snvCorePres,1);for(let i=0;i<4;i++){const a=(i/4)*Math.PI*2+Math.PI/8,sx=cx+Math.cos(a)*(r+5),sy=cy+Math.sin(a)*(r+5),ex=cx+Math.cos(a)*(r+5+gl),ey=cy+Math.sin(a)*(r+5+gl);snvCtx.beginPath();snvCtx.moveTo(sx,sy);snvCtx.lineTo(ex,ey);snvCtx.strokeStyle=`rgba(255,200,60,${al})`;snvCtx.lineWidth=2;snvCtx.stroke();}const gvl=W*.055*Math.min(snvGrav/3,1);for(let i=0;i<4;i++){const a=(i/4)*Math.PI*2+Math.PI/4,ex=cx+Math.cos(a)*(r+5),ey=cy+Math.sin(a)*(r+5),sx=cx+Math.cos(a)*(r+5+gvl),sy=cy+Math.sin(a)*(r+5+gvl);snvCtx.beginPath();snvCtx.moveTo(sx,sy);snvCtx.lineTo(ex,ey);snvCtx.strokeStyle='rgba(100,160,255,.55)';snvCtx.lineWidth=2;snvCtx.stroke();}}}
+function snvLoop(){if(!snvPlaying||activeTab!=='snv')return;snvSimulate();snvDraw();snvAnimId=requestAnimationFrame(snvLoop);}
+
+// ===== HUBBLE =====
+const hCanvas=document.getElementById('hubbleCanvas'),hCtx=hCanvas.getContext('2d');
+let hPlaying=true,hAnimId,hH0=70,hDensLevel=2,hShowRedshift=true,hTime=0,hGalaxies=[],hScale=1;
+const H_GALAXY_NAMES=['Andrómeda','Triangulum','NGC 300','NGC 55','Centauro A','Sombrero','Remolino','Girasol','Cartwheel','NGC 1300','NGC 4414','NGC 7331','M81','M82','IC 342'];
+function hW(){return hCanvas.width;}function hCX(){return hCanvas.width/2;}function hCY(){return hCanvas.height/2;}
+function hInitCanvas(){const w=document.getElementById('panel-hubble').querySelector('.canvas-wrap');if(!w)return;hCanvas.width=w.offsetWidth;hCanvas.height=w.offsetWidth;}
+function hOnH0(v){hH0=parseFloat(v);document.getElementById('hH0Lbl').textContent=v;}
+function hOnDens(v){hDensLevel=parseFloat(v);hReset();}
+function hTogglePlay(){hPlaying=!hPlaying;document.getElementById('hBtnPlay').textContent=hPlaying?'Pausar':'Reanudar';document.getElementById('hBtnPlay').classList.toggle('on',hPlaying);if(hPlaying&&activeTab==='hubble')hLoop();}
+function hToggleRedshift(){hShowRedshift=!hShowRedshift;document.getElementById('hBtnRedshift').textContent='Corrimiento: '+(hShowRedshift?'ON':'OFF');document.getElementById('hBtnRedshift').classList.toggle('on',hShowRedshift);}
+function hReset(){hTime=0;hScale=1;const N=[12,20,35][hDensLevel-1];hGalaxies=[];const cx=hCX(),cy=hCY();for(let i=0;i<N;i++){const angle=Math.random()*Math.PI*2,dist=hW()*(.08+Math.random()*.38),type=Math.floor(Math.random()*4),size=hW()*(.012+Math.random()*.018),name=H_GALAXY_NAMES[i%H_GALAXY_NAMES.length];const irregOff=Array.from({length:5},(_,ii)=>({dr:.4+Math.sin(ii*7.3+angle)*0.45+0.05,da:Math.cos(ii*5.1+dist)*Math.PI}));hGalaxies.push({ox:cx+Math.cos(angle)*dist,oy:cy+Math.sin(angle)*dist,angle,dist,type,size,name,initialDist:dist,irregOff});}document.getElementById('galaxyList').innerHTML='';hUpdateUI();}
+function hSimulate(){hTime+=.016;hScale=Math.min(1+hTime*(hH0*.0004),3);for(const g of hGalaxies){const factor=(hScale-1)*hH0*.001+1;g.dist=g.initialDist*factor;g.ox=hCX()+Math.cos(g.angle)*g.dist;g.oy=hCY()+Math.sin(g.angle)*g.dist;}hUpdateUI();}
+function hRedshiftColor(vel,baseR,baseG,baseB){if(!hShowRedshift)return`rgb(${baseR},${baseG},${baseB})`;const z=Math.min(vel/1000,.8);const r=Math.min(255,baseR+z*200);const g=Math.max(0,baseG-z*150);const b=Math.max(0,baseB-z*200);return`rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;}
+function hDrawGalaxy(ctx,x,y,type,size,vel,irregOff){const c=hRedshiftColor(vel,180,190,220);ctx.save();ctx.translate(x,y);const ang=hTime*.2;ctx.rotate(ang);if(type===0){const g=ctx.createRadialGradient(0,0,0,0,0,size);g.addColorStop(0,c);g.addColorStop(.4,c.replace('rgb','rgba').replace(')',',0.6)'));g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,size,0,Math.PI*2);ctx.fill();for(let a=0;a<2;a++){ctx.save();ctx.rotate(a*Math.PI);for(let r=size*.3;r<size;r+=size*.08){const t=r/size,arm=ctx.createRadialGradient(r,0,0,r,0,size*.06);arm.addColorStop(0,c.replace('rgb','rgba').replace(')',','+(.6-t*.5)+')')); arm.addColorStop(1,'transparent');ctx.fillStyle=arm;ctx.beginPath();ctx.arc(r,0,size*.06,0,Math.PI*2);ctx.fill();}ctx.restore();}}else if(type===1){const g=ctx.createRadialGradient(0,0,0,0,0,size);g.addColorStop(0,'rgba(255,240,200,.9)');g.addColorStop(.5,c.replace('rgb','rgba').replace(')',',0.5)'));g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,size,size*.55,0,0,Math.PI*2);ctx.fill();}else if(type===2){ctx.fillStyle=c.replace('rgb','rgba').replace(')',',0.7)');const off_=irregOff||[];for(let i=0;i<5;i++){const oi=off_[i]||{dr:.5,da:0},a=i/5*Math.PI*2+oi.da,r=size*(.1+Math.abs(oi.dr)*.9);ctx.beginPath();ctx.arc(Math.cos(a)*r*.3,Math.sin(a)*r*.3,size*.2,0,Math.PI*2);ctx.fill();}}else{ctx.fillStyle=c.replace('rgb','rgba').replace(')',',0.8)');ctx.beginPath();ctx.ellipse(0,0,size*.4,size,0,0,Math.PI*2);ctx.fill();}ctx.restore();}
+function hUpdateUI(){const maxDist=Math.max(...hGalaxies.map(g=>g.dist));const maxVel=maxDist*hH0*.01;const age=(1/hH0*978).toFixed(1);document.getElementById('hDH0').textContent=hH0+' km/s/Mpc';document.getElementById('hDVmax').textContent=maxVel.toFixed(0)+' km/s';document.getElementById('hDRadius').textContent='~'+((hH0>0)?(300000/hH0*1000).toFixed(0):'∞')+' Mly';document.getElementById('hDAge').textContent=age+' Gyr';document.getElementById('hubbleAgePill').textContent='Edad: ~'+age+' Ga';const nearGalaxies=hGalaxies.slice(0,8).sort((a,b)=>a.dist-b.dist);const gl=document.getElementById('galaxyList');gl.innerHTML=nearGalaxies.map(g=>{const v=(g.dist*hH0*.01).toFixed(0);const z=Math.min(g.dist*hH0*.00001,.999);const r=Math.min(255,Math.round(100+z*155)),gb=Math.max(0,Math.round(180-z*180));return`<div class="galaxy-row"><span class="gname">${g.name}</span><span class="gvel">${v} km/s</span><div class="gshift" style="background:rgb(${r},${gb},${gb})"></div></div>`;}).join('');}
+function hDraw(){const W=hW(),cx=hCX(),cy=hCY();hCtx.clearRect(0,0,W,W);const bg=hCtx.createRadialGradient(cx,cy,0,cx,cy,W*.6);bg.addColorStop(0,'rgba(10,20,40,.4)');bg.addColorStop(1,'transparent');hCtx.fillStyle=bg;hCtx.fillRect(0,0,W,W);// Grid circles
+for(let r=W*.1;r<W*.6;r+=W*.1){hCtx.beginPath();hCtx.arc(cx,cy,r,0,Math.PI*2);hCtx.strokeStyle='rgba(96,208,192,.06)';hCtx.lineWidth=.8;hCtx.stroke();}// Observer at center
+const og=hCtx.createRadialGradient(cx,cy,0,cx,cy,W*.04);og.addColorStop(0,'rgba(96,208,192,.6)');og.addColorStop(1,'transparent');hCtx.fillStyle=og;hCtx.beginPath();hCtx.arc(cx,cy,W*.04,0,Math.PI*2);hCtx.fill();hCtx.beginPath();hCtx.arc(cx,cy,W*.012,0,Math.PI*2);hCtx.fillStyle='#60d0c0';hCtx.fill();hCtx.font=`${W*.02}px Crimson Pro`;hCtx.fillStyle='rgba(96,208,192,.6)';hCtx.textAlign='center';hCtx.fillText('Tú',cx,cy-W*.025);hCtx.textAlign='left';// Recession arrows
+for(const g of hGalaxies){const vel=g.dist*hH0*.01,nx=Math.cos(g.angle),ny=Math.sin(g.angle),al=Math.min(W*.04+vel*.0005,W*.08);hCtx.beginPath();hCtx.moveTo(g.ox,g.oy);hCtx.lineTo(g.ox+nx*al,g.oy+ny*al);hCtx.strokeStyle=`rgba(96,208,192,${Math.min(.15+vel*.0002,.5)})`;hCtx.lineWidth=1;hCtx.stroke();}// Galaxies
+for(const g of hGalaxies){const vel=g.dist*hH0*.01;hDrawGalaxy(hCtx,g.ox,g.oy,g.type,g.size,vel,g.irregOff);}// Hubble line indicator
+hCtx.font=`${W*.019}px Crimson Pro`;hCtx.fillStyle='rgba(96,208,192,.5)';hCtx.fillText('● Tú (observador)',W*.03,W*.93);hCtx.fillStyle='rgba(200,180,100,.5)';hCtx.fillText('→ Velocidad de recesión',W*.03,W*.955);}
+function hLoop(){if(!hPlaying||activeTab!=='hubble')return;hSimulate();hDraw();hAnimId=requestAnimationFrame(hLoop);}
+
+// ===== RESIZE =====
+window.addEventListener('resize',()=>{
+  cancelAnimationFrame(oAnimId);cancelAnimationFrame(pAnimId);cancelAnimationFrame(stAnimId);cancelAnimationFrame(snvAnimId);cancelAnimationFrame(hAnimId);
+  if(activeTab==='orbit'){oReset();oPlaying&&oLoop();}
+  else if(activeTab==='pend'){pReset();pPlaying&&pLoop();}
+  else if(activeTab==='st'){stInitCanvas();stReset();stPlaying&&stLoop();}
+  else if(activeTab==='snv'){snvInitCanvas();snvReset();snvPlaying&&snvLoop();}
+  else if(activeTab==='hubble'){hInitCanvas();hReset();hPlaying&&hLoop();}
+});
+</script>
+</body>
+</html>
